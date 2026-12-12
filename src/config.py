@@ -1,0 +1,146 @@
+"""Application configuration, persistence, and Windows startup integration."""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import sys
+import winreg
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Optional
+
+logger = logging.getLogger(__name__)
+
+APP_DIR_NAME = "HPDesignJetT630Monitor"
+STARTUP_REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
+STARTUP_VALUE_NAME = "HPDesignJetT630Monitor"
+
+
+def get_app_data_dir() -> Path:
+    """Return per-user application data directory under %LOCALAPPDATA%."""
+    base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+    path = Path(base) / APP_DIR_NAME
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def get_certs_dir() -> Path:
+    path = get_app_data_dir() / "certs"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def get_logs_dir() -> Path:
+    path = get_app_data_dir() / "logs"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def get_db_path() -> Path:
+    return get_app_data_dir() / "job_history.db"
+
+
+def get_settings_path() -> Path:
+    return get_app_data_dir() / "settings.json"
+
+
+@dataclass
+class AppSettings:
+    printer_ip: str = "192.168.1.58"
+    windows_printer_name: str = ""  # Empty = auto-detect HP DesignJet T630
+    snmp_community: str = "public"
+    poll_interval_seconds: int = 6
+    ink_low_threshold_percent: int = 15
+    ink_critical_threshold_percent: int = 8
+    theme: str = "dark"  # "dark" or "light"
+    notifications_enabled: bool = True
+    notify_job_events: bool = True
+    sound_alerts_enabled: bool = True
+    minimize_to_tray: bool = True
+    start_minimized: bool = False
+    start_with_windows: bool = False
+    trust_printer_self_signed_cert: bool = True
+    enable_snmp: bool = True
+    enable_ipp: bool = True
+    enable_spooler: bool = True
+
+    def clamp(self) -> None:
+        self.poll_interval_seconds = max(3, min(60, int(self.poll_interval_seconds)))
+        self.ink_low_threshold_percent = max(5, min(50, int(self.ink_low_threshold_percent)))
+        self.ink_critical_threshold_percent = max(
+            1, min(self.ink_low_threshold_percent, int(self.ink_critical_threshold_percent))
+        )
+        if self.theme not in ("dark", "light"):
+            self.theme = "dark"
+        self.printer_ip = self.printer_ip.strip() or "192.168.1.58"
+        self.snmp_community = self.snmp_community.strip() or "public"
+
+
+def load_settings() -> AppSettings:
+    path = get_settings_path()
+    settings = AppSettings()
+    if path.exists():
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            for key, value in raw.items():
+                if hasattr(settings, key):
+                    setattr(settings, key, value)
+        except Exception as exc:
+            logger.warning("Failed to read settings file %s: %s", path, exc)
+    settings.clamp()
+    # Reflect real Windows Run registry state
+    settings.start_with_windows = is_windows_startup_enabled()
+    return settings
+
+
+def save_settings(settings: AppSettings) -> None:
+    settings.clamp()
+    path = get_settings_path()
+    try:
+        path.write_text(json.dumps(asdict(settings), indent=2), encoding="utf-8")
+    except Exception as exc:
+        logger.error("Failed to save settings to %s: %s", path, exc)
+
+
+def _startup_command() -> str:
+    """Build the command line registered in HKCU\\...\\Run."""
+    if getattr(sys, "frozen", False):
+        return f'"{sys.executable}" --minimized'
+    project_root = Path(__file__).resolve().parent.parent
+    main_script = project_root / "main.py"
+    python_exe = Path(sys.executable)
+    pythonw = python_exe.with_name("pythonw.exe")
+    exe = pythonw if pythonw.exists() else python_exe
+    return f'"{exe}" "{main_script}" --minimized'
+
+
+def is_windows_startup_enabled() -> bool:
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, STARTUP_REG_PATH, 0, winreg.KEY_READ) as key:
+            val, _ = winreg.QueryValueEx(key, STARTUP_VALUE_NAME)
+            return bool(val)
+    except FileNotFoundError:
+        return False
+    except OSError:
+        return False
+
+
+def set_windows_startup(enabled: bool) -> tuple[bool, Optional[str]]:
+    """Enable or disable starting automatically with Windows for current user."""
+    try:
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER, STARTUP_REG_PATH, 0, winreg.KEY_SET_VALUE
+        ) as key:
+            if enabled:
+                winreg.SetValueEx(key, STARTUP_VALUE_NAME, 0, winreg.REG_SZ, _startup_command())
+            else:
+                try:
+                    winreg.DeleteValue(key, STARTUP_VALUE_NAME)
+                except FileNotFoundError:
+                    pass
+        return True, None
+    except OSError as exc:
+        logger.error("Failed to update Windows startup registry: %s", exc)
+        return False, str(exc)
