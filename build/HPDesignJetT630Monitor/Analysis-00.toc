@@ -2,7 +2,7 @@
  ['C:\\YAI-DEV\\00. PER\\Dev\\T365',
   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\.venv\\Lib\\site-packages\\win32',
   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\.venv\\Lib\\site-packages\\win32\\lib'],
- ['win32print', 'pywintypes', 'win32timezone'],
+ ['win32print', 'pywintypes', 'win32timezone', 'qrcode'],
  [('C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks',
    -1000),
@@ -1327,6 +1327,81 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\_distutils_hack\\override.py',
    'PYMODULE'),
+  ('qrcode',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.image',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.main',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\main.py',
+   'PYMODULE'),
+  ('qrcode.image.pil',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\pil.py',
+   'PYMODULE'),
+  ('qrcode.image.pure',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\pure.py',
+   'PYMODULE'),
+  ('qrcode.compat.png',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\compat\\png.py',
+   'PYMODULE'),
+  ('qrcode.compat',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\compat\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.image.base',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\base.py',
+   'PYMODULE'),
+  ('qrcode.image.styles.moduledrawers.base',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\moduledrawers\\base.py',
+   'PYMODULE'),
+  ('qrcode.image.styles.moduledrawers',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\moduledrawers\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.image.styles.moduledrawers.pil',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\moduledrawers\\pil.py',
+   'PYMODULE'),
+  ('qrcode.image.styledpil',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styledpil.py',
+   'PYMODULE'),
+  ('qrcode.image.styles.colormasks',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\colormasks.py',
+   'PYMODULE'),
+  ('qrcode.image.styles',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.util',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\util.py',
+   'PYMODULE'),
+  ('qrcode.base',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\base.py',
+   'PYMODULE'),
+  ('qrcode.LUT',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\LUT.py',
+   'PYMODULE'),
+  ('qrcode.exceptions',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\exceptions.py',
+   'PYMODULE'),
+  ('qrcode.constants',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\constants.py',
+   'PYMODULE'),
   ('win32timezone',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\win32\\lib\\win32timezone.py',
@@ -1336,20 +1411,20 @@
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\win32\\lib\\pywintypes.py',
    'PYMODULE'),
   ('pywin32_system32', '-', 'PYMODULE'),
-  ('stringprep',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\stringprep.py',
-   'PYMODULE'),
-  ('_py_abc',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_py_abc.py',
-   'PYMODULE'),
   ('difflib',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\difflib.py',
+   'PYMODULE'),
+  ('stringprep',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\stringprep.py',
    'PYMODULE'),
   ('_py_warnings',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_py_warnings.py',
    'PYMODULE'),
   ('tracemalloc',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tracemalloc.py',
+   'PYMODULE'),
+  ('_py_abc',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_py_abc.py',
    'PYMODULE'),
   ('src.ui.main_window',
    'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\ui\\main_window.py',
@@ -1374,6 +1449,9 @@
    'PYMODULE'),
   ('src.monitor',
    'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\monitor\\__init__.py',
+   'PYMODULE'),
+  ('src.ui.phone_dialog',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\ui\\phone_dialog.py',
    'PYMODULE'),
   ('src.ui.icons',
    'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\ui\\icons.py',
@@ -1705,6 +1783,18 @@
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\sqlite3\\dbapi2.py',
    'PYMODULE'),
   ('src.models', 'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\models.py', 'PYMODULE'),
+  ('src.mobile.web_server',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\mobile\\web_server.py',
+   'PYMODULE'),
+  ('src.mobile',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\mobile\\__init__.py',
+   'PYMODULE'),
+  ('src.mobile.serializer',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\mobile\\serializer.py',
+   'PYMODULE'),
+  ('src.mobile.phonebox_client',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\mobile\\phonebox_client.py',
+   'PYMODULE'),
   ('src.alerts.notifier',
    'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\alerts\\notifier.py',
    'PYMODULE'),
@@ -1775,53 +1865,17 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\pywin32_system32\\pywintypes314.dll',
    'BINARY'),
-  ('PySide6\\plugins\\imageformats\\qjpeg.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qjpeg.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\imageformats\\qicns.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qicns.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\platforms\\qdirect2d.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qdirect2d.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\imageformats\\qsvg.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qsvg.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\generic\\qtuiotouchplugin.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\generic\\qtuiotouchplugin.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\imageformats\\qgif.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qgif.dll',
-   'BINARY'),
   ('PySide6\\plugins\\imageformats\\qtiff.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qtiff.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\imageformats\\qpdf.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qpdf.dll',
    'BINARY'),
   ('PySide6\\plugins\\imageformats\\qwbmp.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qwbmp.dll',
    'BINARY'),
-  ('PySide6\\plugins\\imageformats\\qwebp.dll',
+  ('PySide6\\plugins\\iconengines\\qsvgicon.dll',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qwebp.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\imageformats\\qtga.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qtga.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\platforms\\qminimal.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qminimal.dll',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\iconengines\\qsvgicon.dll',
    'BINARY'),
   ('PySide6\\plugins\\platforminputcontexts\\qtvirtualkeyboardplugin.dll',
    'C:\\YAI-DEV\\00. '
@@ -1831,17 +1885,53 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qwindows.dll',
    'BINARY'),
+  ('PySide6\\plugins\\imageformats\\qpdf.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qpdf.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\imageformats\\qicns.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qicns.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\imageformats\\qjpeg.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qjpeg.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\platforms\\qminimal.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qminimal.dll',
+   'BINARY'),
   ('PySide6\\plugins\\imageformats\\qico.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qico.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\platforms\\qdirect2d.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qdirect2d.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\imageformats\\qsvg.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qsvg.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\imageformats\\qwebp.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qwebp.dll',
    'BINARY'),
   ('PySide6\\plugins\\platforms\\qoffscreen.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qoffscreen.dll',
    'BINARY'),
-  ('PySide6\\plugins\\iconengines\\qsvgicon.dll',
+  ('PySide6\\plugins\\generic\\qtuiotouchplugin.dll',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\iconengines\\qsvgicon.dll',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\generic\\qtuiotouchplugin.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\imageformats\\qgif.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qgif.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\imageformats\\qtga.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qtga.dll',
    'BINARY'),
   ('PySide6\\opengl32sw.dll',
    'C:\\YAI-DEV\\00. '
@@ -1851,17 +1941,16 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\styles\\qmodernwindowsstyle.dll',
    'BINARY'),
-  ('PySide6\\plugins\\tls\\qcertonlybackend.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\tls\\qcertonlybackend.dll',
-   'BINARY'),
-  ('PySide6\\plugins\\tls\\qschannelbackend.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\tls\\qschannelbackend.dll',
-   'BINARY'),
   ('PySide6\\plugins\\tls\\qopensslbackend.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\tls\\qopensslbackend.dll',
+   'BINARY'),
+  ('libcrypto-3-x64.dll',
+   'C:\\Program Files\\KeePassXC\\libcrypto-3-x64.dll',
+   'BINARY'),
+  ('PySide6\\plugins\\tls\\qcertonlybackend.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\tls\\qcertonlybackend.dll',
    'BINARY'),
   ('libssl-3-x64.dll',
    'C:\\Program Files\\KeePassXC\\libssl-3-x64.dll',
@@ -1870,8 +1959,9 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\networkinformation\\qnetworklistmanager.dll',
    'BINARY'),
-  ('libcrypto-3-x64.dll',
-   'C:\\Program Files\\KeePassXC\\libcrypto-3-x64.dll',
+  ('PySide6\\plugins\\tls\\qschannelbackend.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\plugins\\tls\\qschannelbackend.dll',
    'BINARY'),
   ('_decimal.pyd',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\DLLs\\_decimal.pyd',
@@ -1968,56 +2058,56 @@
   ('_ctypes.pyd',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\DLLs\\_ctypes.pyd',
    'EXTENSION'),
-  ('api-ms-win-crt-process-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-process-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-crt-conio-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-conio-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-crt-runtime-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-runtime-l1-1-0.dll',
-   'BINARY'),
-  ('VCRUNTIME140.dll',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\VCRUNTIME140.dll',
-   'BINARY'),
-  ('api-ms-win-crt-environment-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-environment-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-crt-heap-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-heap-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-crt-time-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-time-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-crt-filesystem-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-filesystem-l1-1-0.dll',
-   'BINARY'),
   ('api-ms-win-crt-convert-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-convert-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-crt-math-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-math-l1-1-0.dll',
    'BINARY'),
   ('api-ms-win-crt-locale-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-locale-l1-1-0.dll',
    'BINARY'),
+  ('api-ms-win-crt-filesystem-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-filesystem-l1-1-0.dll',
+   'BINARY'),
+  ('VCRUNTIME140.dll',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\VCRUNTIME140.dll',
+   'BINARY'),
+  ('api-ms-win-crt-time-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-time-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-conio-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-conio-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-heap-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-heap-l1-1-0.dll',
+   'BINARY'),
   ('api-ms-win-crt-string-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-string-l1-1-0.dll',
    'BINARY'),
+  ('api-ms-win-crt-process-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-process-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-environment-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-environment-l1-1-0.dll',
+   'BINARY'),
   ('api-ms-win-crt-stdio-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-stdio-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-math-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-math-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-runtime-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-runtime-l1-1-0.dll',
    'BINARY'),
   ('VCRUNTIME140_1.dll',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\VCRUNTIME140_1.dll',
@@ -2030,29 +2120,29 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6Core.dll',
    'BINARY'),
-  ('shiboken6\\MSVCP140.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\shiboken6\\MSVCP140.dll',
+  ('api-ms-win-crt-utility-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-utility-l1-1-0.dll',
    'BINARY'),
   ('PySide6\\Qt6Svg.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6Svg.dll',
    'BINARY'),
-  ('PySide6\\Qt6Network.dll',
+  ('PySide6\\Qt6VirtualKeyboard.dll',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6Network.dll',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6VirtualKeyboard.dll',
    'BINARY'),
-  ('api-ms-win-crt-utility-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-crt-utility-l1-1-0.dll',
+  ('shiboken6\\MSVCP140.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\shiboken6\\MSVCP140.dll',
    'BINARY'),
   ('PySide6\\Qt6Pdf.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6Pdf.dll',
    'BINARY'),
-  ('PySide6\\Qt6VirtualKeyboard.dll',
+  ('PySide6\\Qt6Network.dll',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6VirtualKeyboard.dll',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6Network.dll',
    'BINARY'),
   ('PySide6\\Qt6Widgets.dll',
    'C:\\YAI-DEV\\00. '
@@ -2067,10 +2157,6 @@
   ('sqlite3.dll',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\DLLs\\sqlite3.dll',
    'BINARY'),
-  ('PySide6\\MSVCP140.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\MSVCP140.dll',
-   'BINARY'),
   ('PySide6\\MSVCP140_2.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\MSVCP140_2.dll',
@@ -2082,10 +2168,6 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\pyside6.abi3.dll',
    'BINARY'),
-  ('shiboken6\\shiboken6.abi3.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\shiboken6\\shiboken6.abi3.dll',
-   'BINARY'),
   ('PySide6\\VCRUNTIME140_1.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\VCRUNTIME140_1.dll',
@@ -2094,13 +2176,21 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\VCRUNTIME140.dll',
    'BINARY'),
-  ('shiboken6\\VCRUNTIME140.dll',
+  ('PySide6\\MSVCP140.dll',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\shiboken6\\VCRUNTIME140.dll',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\MSVCP140.dll',
+   'BINARY'),
+  ('shiboken6\\shiboken6.abi3.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\shiboken6\\shiboken6.abi3.dll',
    'BINARY'),
   ('shiboken6\\VCRUNTIME140_1.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\shiboken6\\VCRUNTIME140_1.dll',
+   'BINARY'),
+  ('shiboken6\\VCRUNTIME140.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\shiboken6\\VCRUNTIME140.dll',
    'BINARY'),
   ('libffi-8.dll',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\DLLs\\libffi-8.dll',
@@ -2125,129 +2215,129 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6Quick.dll',
    'BINARY'),
-  ('api-ms-win-core-processthreads-l1-1-1.dll',
+  ('api-ms-win-core-processenvironment-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-processthreads-l1-1-1.dll',
-   'BINARY'),
-  ('api-ms-win-core-string-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-string-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-kernel32-legacy-l1-1-1.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-kernel32-legacy-l1-1-1.dll',
-   'BINARY'),
-  ('api-ms-win-core-interlocked-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-interlocked-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-synch-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-synch-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-localization-l1-2-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-localization-l1-2-0.dll',
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-processenvironment-l1-1-0.dll',
    'BINARY'),
   ('api-ms-win-core-profile-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-profile-l1-1-0.dll',
    'BINARY'),
-  ('api-ms-win-core-sysinfo-l1-2-0.dll',
+  ('api-ms-win-core-processthreads-l1-1-1.dll',
    'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-sysinfo-l1-2-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-util-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-util-l1-1-0.dll',
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-processthreads-l1-1-1.dll',
    'BINARY'),
   ('api-ms-win-core-errorhandling-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-errorhandling-l1-1-0.dll',
    'BINARY'),
-  ('api-ms-win-core-debug-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-debug-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-processthreads-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-processthreads-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-console-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-console-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-libraryloader-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-libraryloader-l1-1-0.dll',
-   'BINARY'),
   ('api-ms-win-core-namedpipe-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-namedpipe-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-fibers-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-fibers-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-file-l2-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-file-l2-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-heap-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-heap-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-timezone-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-timezone-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-file-l1-2-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-file-l1-2-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-sysinfo-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-sysinfo-l1-1-0.dll',
-   'BINARY'),
-  ('api-ms-win-core-rtlsupport-l1-1-0.dll',
-   'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-rtlsupport-l1-1-0.dll',
    'BINARY'),
   ('api-ms-win-core-fibers-l1-1-1.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-fibers-l1-1-1.dll',
    'BINARY'),
+  ('api-ms-win-core-synch-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-synch-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-kernel32-legacy-l1-1-1.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-kernel32-legacy-l1-1-1.dll',
+   'BINARY'),
   ('api-ms-win-core-file-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-file-l1-1-0.dll',
    'BINARY'),
-  ('api-ms-win-core-handle-l1-1-0.dll',
+  ('api-ms-win-core-debug-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-handle-l1-1-0.dll',
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-debug-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-rtlsupport-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-rtlsupport-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-string-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-string-l1-1-0.dll',
    'BINARY'),
   ('api-ms-win-core-memory-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-memory-l1-1-0.dll',
    'BINARY'),
-  ('api-ms-win-core-processenvironment-l1-1-0.dll',
+  ('api-ms-win-core-heap-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
-   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-processenvironment-l1-1-0.dll',
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-heap-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-util-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-util-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-interlocked-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-interlocked-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-sysinfo-l1-2-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-sysinfo-l1-2-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-localization-l1-2-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-localization-l1-2-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-fibers-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-fibers-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-handle-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-handle-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-timezone-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-timezone-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-file-l2-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-file-l2-1-0.dll',
    'BINARY'),
   ('api-ms-win-core-datetime-l1-1-0.dll',
    'C:\\Program Files\\Eclipse '
    'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-datetime-l1-1-0.dll',
    'BINARY'),
+  ('api-ms-win-core-console-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-console-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-sysinfo-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-sysinfo-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-libraryloader-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-libraryloader-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-file-l1-2-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-file-l1-2-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-processthreads-l1-1-0.dll',
+   'C:\\Program Files\\Eclipse '
+   'Adoptium\\jdk-25.0.4.101-hotspot\\bin\\api-ms-win-core-processthreads-l1-1-0.dll',
+   'BINARY'),
   ('PySide6\\Qt6QmlModels.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6QmlModels.dll',
    'BINARY'),
-  ('PySide6\\Qt6OpenGL.dll',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6OpenGL.dll',
-   'BINARY'),
   ('PySide6\\Qt6QmlMeta.dll',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6QmlMeta.dll',
+   'BINARY'),
+  ('PySide6\\Qt6OpenGL.dll',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\Qt6OpenGL.dll',
    'BINARY'),
   ('PySide6\\Qt6QmlWorkerScript.dll',
    'C:\\YAI-DEV\\00. '
@@ -2268,77 +2358,273 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\certifi\\cacert.pem',
    'DATA'),
-  ('PySide6\\translations\\qtbase_ja.qm',
+  ('PySide6\\translations\\qt_help_cs.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ja.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_cs.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_kk.qm',
+  ('PySide6\\translations\\qt_nn.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_kk.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_nn.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_fa.qm',
+  ('PySide6\\translations\\qt_da.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_fa.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_da.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_lv.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_lv.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_ar.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ar.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_hu.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_hu.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_hr.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_hr.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_gl.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_gl.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_bg.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_bg.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_en.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_en.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_ka.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ka.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_pt_PT.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_pt_PT.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_uk.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_uk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_lv.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_lv.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_sk.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_sk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_uk.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_uk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_fi.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_fi.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_zh_TW.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_zh_TW.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_pl.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_pl.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_da.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_da.qm',
    'DATA'),
   ('PySide6\\translations\\qt_help_sl.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_sl.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_zh_CN.qm',
+  ('PySide6\\translations\\qtbase_cs.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_zh_CN.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_cs.qm',
    'DATA'),
-  ('PySide6\\translations\\qtbase_ko.qm',
+  ('PySide6\\translations\\qtbase_lg.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ko.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_lg.qm',
    'DATA'),
-  ('PySide6\\translations\\qtbase_nn.qm',
+  ('PySide6\\translations\\qtbase_ru.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_nn.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ru.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_help_ko.qm',
+  ('PySide6\\translations\\qt_help_hr.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ko.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_hr.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_he.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_he.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_sv.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_sv.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_es.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_es.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_it.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_it.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_es.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_es.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_zh_CN.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_zh_CN.qm',
    'DATA'),
   ('PySide6\\translations\\qt_en.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_en.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_help_hu.qm',
+  ('PySide6\\translations\\qt_ja.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_hu.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ja.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_help_gl.qm',
+  ('PySide6\\translations\\qt_help_da.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_gl.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_da.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_ca.qm',
+  ('PySide6\\translations\\qt_help_es.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ca.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_es.qm',
    'DATA'),
-  ('PySide6\\translations\\qtbase_kk.qm',
+  ('PySide6\\translations\\qt_help_it.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_kk.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_it.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_fr.qm',
+  ('PySide6\\translations\\qtbase_tr.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_fr.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_tr.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_help_ru.qm',
+  ('PySide6\\translations\\qt_help_tr.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ru.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_tr.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_tr.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_tr.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_kk.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_kk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_bg.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_bg.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_ja.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ja.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_fi.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_fi.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_lg.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_lg.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_ka.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ka.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_fa.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_fa.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_sl.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_sl.qm',
    'DATA'),
   ('PySide6\\translations\\qt_help_zh_TW.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_zh_TW.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_sk.qm',
+  ('PySide6\\translations\\qtbase_nl.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_sk.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_nl.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_lg.qm',
+  ('PySide6\\translations\\qtbase_kk.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_lg.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_kk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_sk.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_sk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_pl.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_pl.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_cs.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_cs.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_ru.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ru.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_de.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_de.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_hu.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_hu.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_he.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_he.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_ko.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ko.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_uk.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_uk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_nn.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_nn.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_ja.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ja.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_ar.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ar.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_ca.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ca.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_pt_BR.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_pt_BR.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_fa.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_fa.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_de.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_de.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_ca.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ca.qm',
    'DATA'),
   ('PySide6\\translations\\qt_help_ka.qm',
    'C:\\YAI-DEV\\00. '
@@ -2348,358 +2634,189 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_gd.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_help_es.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_es.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_hr.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_hr.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_ja.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ja.qm',
-   'DATA'),
   ('PySide6\\translations\\qt_help_en.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_en.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_nn.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_nn.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_pt_BR.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_pt_BR.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_zh_TW.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_zh_TW.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_sv.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_sv.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_es.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_es.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_fr.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_fr.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_de.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_de.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_it.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_it.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_zh_TW.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_zh_TW.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_ru.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ru.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_pl.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_pl.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_sk.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_sk.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_en.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_en.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_ar.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ar.qm',
    'DATA'),
   ('PySide6\\translations\\qtbase_pl.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_pl.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_help_ca.qm',
+  ('PySide6\\translations\\qt_pt_BR.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ca.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_pt_BR.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_hr.qm',
+  ('PySide6\\translations\\qtbase_sv.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_hr.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_sv.qm',
    'DATA'),
   ('PySide6\\translations\\qtbase_ar.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ar.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_it.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_it.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_zh_CN.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_zh_CN.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_kk.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_kk.qm',
-   'DATA'),
   ('PySide6\\translations\\qt_help_nn.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_nn.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_pt_BR.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_pt_BR.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_tr.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_tr.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_lg.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_lg.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_zh_CN.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_zh_CN.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_hu.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_hu.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_fi.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_fi.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_nl.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_nl.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_lv.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_lv.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_pl.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_pl.qm',
    'DATA'),
   ('PySide6\\translations\\qt_de.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_de.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_pt_BR.qm',
+  ('PySide6\\translations\\qt_sv.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_pt_BR.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_lt.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_lt.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_hu.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_hu.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_sv.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_sv.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_it.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_it.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_uk.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_uk.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_da.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_da.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_gl.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_gl.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_fa.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_fa.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_uk.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_uk.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_bg.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_bg.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_ar.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ar.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_tr.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_tr.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_sk.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_sk.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_es.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_es.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_lv.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_lv.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_fi.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_fi.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_ru.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ru.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_he.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_he.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_tr.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_tr.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_da.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_da.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_da.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_da.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_fr.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_fr.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_ca.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ca.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_sl.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_sl.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_cs.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_cs.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_he.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_he.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_uk.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_uk.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_hr.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_hr.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_ko.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ko.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_nl.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_nl.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_sv.qm',
    'DATA'),
   ('PySide6\\translations\\qt_help_bg.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_bg.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_help_cs.qm',
+  ('PySide6\\translations\\qt_fr.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_cs.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_ka.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ka.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_bg.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_bg.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_help_de.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_de.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_ka.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ka.qm',
-   'DATA'),
-  ('PySide6\\translations\\qtbase_gd.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_gd.qm',
-   'DATA'),
-  ('PySide6\\translations\\qt_sv.qm',
-   'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_sv.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_fr.qm',
    'DATA'),
   ('PySide6\\translations\\qt_nl.qm',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_nl.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_cs.qm',
+  ('PySide6\\translations\\qt_ko.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_cs.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ko.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_pt_PT.qm',
+  ('PySide6\\translations\\qtbase_ca.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_pt_PT.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ca.qm',
    'DATA'),
-  ('PySide6\\translations\\qt_ja.qm',
+  ('PySide6\\translations\\qtbase_fr.qm',
    'C:\\YAI-DEV\\00. '
-   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_ja.qm',
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_fr.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_hu.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_hu.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_sk.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_sk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_pt_BR.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_pt_BR.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_zh_CN.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_zh_CN.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_zh_CN.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_zh_CN.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_hr.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_hr.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_gd.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_gd.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_ko.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_ko.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_kk.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_kk.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_fr.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_fr.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_gl.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_gl.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_ru.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_ru.qm',
+   'DATA'),
+  ('PySide6\\translations\\qtbase_it.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qtbase_it.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_help_nl.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_help_nl.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_zh_TW.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_zh_TW.qm',
+   'DATA'),
+  ('PySide6\\translations\\qt_lt.qm',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\PySide6\\translations\\qt_lt.qm',
    'DATA'),
   ('base_library.zip',
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\build\\HPDesignJetT630Monitor\\base_library.zip',
    'DATA')],
- [('os',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\os.py',
+ [('_weakrefset',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_weakrefset.py',
    'PYMODULE'),
-  ('collections',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\collections\\__init__.py',
-   'PYMODULE'),
-  ('genericpath',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\genericpath.py',
+  ('keyword',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\keyword.py',
    'PYMODULE'),
   ('enum',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\enum.py',
    'PYMODULE'),
+  ('stat',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\stat.py',
+   'PYMODULE'),
+  ('weakref',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\weakref.py',
+   'PYMODULE'),
+  ('ntpath',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ntpath.py',
+   'PYMODULE'),
+  ('posixpath',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\posixpath.py',
+   'PYMODULE'),
+  ('traceback',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\traceback.py',
+   'PYMODULE'),
+  ('types',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\types.py',
+   'PYMODULE'),
+  ('sre_parse',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\sre_parse.py',
+   'PYMODULE'),
+  ('collections',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\collections\\__init__.py',
+   'PYMODULE'),
+  ('heapq',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\heapq.py',
+   'PYMODULE'),
+  ('copyreg',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\copyreg.py',
+   'PYMODULE'),
+  ('operator',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\operator.py',
+   'PYMODULE'),
+  ('genericpath',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\genericpath.py',
+   'PYMODULE'),
+  ('linecache',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\linecache.py',
+   'PYMODULE'),
   ('_collections_abc',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_collections_abc.py',
    'PYMODULE'),
-  ('re._parser',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\_parser.py',
+  ('locale',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\locale.py',
    'PYMODULE'),
-  ('re._constants',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\_constants.py',
+  ('reprlib',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\reprlib.py',
    'PYMODULE'),
-  ('re._compiler',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\_compiler.py',
-   'PYMODULE'),
-  ('re._casefix',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\_casefix.py',
-   'PYMODULE'),
-  ('re',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\__init__.py',
-   'PYMODULE'),
-  ('sre_constants',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\sre_constants.py',
+  ('codecs',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\codecs.py',
    'PYMODULE'),
   ('encodings.zlib_codec',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\encodings\\zlib_codec.py',
@@ -3070,66 +3187,39 @@
   ('encodings',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\encodings\\__init__.py',
    'PYMODULE'),
-  ('ntpath',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ntpath.py',
+  ('sre_constants',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\sre_constants.py',
    'PYMODULE'),
   ('sre_compile',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\sre_compile.py',
    'PYMODULE'),
-  ('operator',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\operator.py',
+  ('functools',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\functools.py',
    'PYMODULE'),
   ('io',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\io.py',
    'PYMODULE'),
-  ('copyreg',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\copyreg.py',
-   'PYMODULE'),
-  ('stat',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\stat.py',
-   'PYMODULE'),
-  ('keyword',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\keyword.py',
-   'PYMODULE'),
-  ('weakref',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\weakref.py',
-   'PYMODULE'),
-  ('heapq',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\heapq.py',
-   'PYMODULE'),
-  ('sre_parse',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\sre_parse.py',
-   'PYMODULE'),
-  ('locale',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\locale.py',
-   'PYMODULE'),
-  ('_weakrefset',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_weakrefset.py',
-   'PYMODULE'),
-  ('functools',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\functools.py',
-   'PYMODULE'),
-  ('abc',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\abc.py',
-   'PYMODULE'),
-  ('traceback',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\traceback.py',
-   'PYMODULE'),
-  ('reprlib',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\reprlib.py',
+  ('os',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\os.py',
    'PYMODULE'),
   ('warnings',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\warnings.py',
    'PYMODULE'),
-  ('codecs',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\codecs.py',
+  ('re._parser',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\_parser.py',
    'PYMODULE'),
-  ('linecache',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\linecache.py',
+  ('re._constants',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\_constants.py',
    'PYMODULE'),
-  ('posixpath',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\posixpath.py',
+  ('re._compiler',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\_compiler.py',
    'PYMODULE'),
-  ('types',
-   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\types.py',
+  ('re._casefix',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\_casefix.py',
+   'PYMODULE'),
+  ('re',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\re\\__init__.py',
+   'PYMODULE'),
+  ('abc',
+   'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\abc.py',
    'PYMODULE')])

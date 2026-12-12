@@ -695,6 +695,81 @@
    'C:\\YAI-DEV\\00. '
    'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\win32\\lib\\pywintypes.py',
    'PYMODULE'),
+  ('qrcode',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.LUT',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\LUT.py',
+   'PYMODULE'),
+  ('qrcode.base',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\base.py',
+   'PYMODULE'),
+  ('qrcode.compat',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\compat\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.compat.png',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\compat\\png.py',
+   'PYMODULE'),
+  ('qrcode.constants',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\constants.py',
+   'PYMODULE'),
+  ('qrcode.exceptions',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\exceptions.py',
+   'PYMODULE'),
+  ('qrcode.image',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.image.base',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\base.py',
+   'PYMODULE'),
+  ('qrcode.image.pil',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\pil.py',
+   'PYMODULE'),
+  ('qrcode.image.pure',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\pure.py',
+   'PYMODULE'),
+  ('qrcode.image.styledpil',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styledpil.py',
+   'PYMODULE'),
+  ('qrcode.image.styles',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.image.styles.colormasks',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\colormasks.py',
+   'PYMODULE'),
+  ('qrcode.image.styles.moduledrawers',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\moduledrawers\\__init__.py',
+   'PYMODULE'),
+  ('qrcode.image.styles.moduledrawers.base',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\moduledrawers\\base.py',
+   'PYMODULE'),
+  ('qrcode.image.styles.moduledrawers.pil',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\image\\styles\\moduledrawers\\pil.py',
+   'PYMODULE'),
+  ('qrcode.main',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\main.py',
+   'PYMODULE'),
+  ('qrcode.util',
+   'C:\\YAI-DEV\\00. '
+   'PER\\Dev\\T365\\.venv\\Lib\\site-packages\\qrcode\\util.py',
+   'PYMODULE'),
   ('queue',
    'C:\\Users\\yassin\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\queue.py',
    'PYMODULE'),
@@ -1345,6 +1420,18 @@
   ('src.logging_setup',
    'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\logging_setup.py',
    'PYMODULE'),
+  ('src.mobile',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\mobile\\__init__.py',
+   'PYMODULE'),
+  ('src.mobile.phonebox_client',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\mobile\\phonebox_client.py',
+   'PYMODULE'),
+  ('src.mobile.serializer',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\mobile\\serializer.py',
+   'PYMODULE'),
+  ('src.mobile.web_server',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\mobile\\web_server.py',
+   'PYMODULE'),
   ('src.models', 'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\models.py', 'PYMODULE'),
   ('src.monitor',
    'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\monitor\\__init__.py',
@@ -1381,6 +1468,9 @@
    'PYMODULE'),
   ('src.ui.main_window',
    'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\ui\\main_window.py',
+   'PYMODULE'),
+  ('src.ui.phone_dialog',
+   'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\ui\\phone_dialog.py',
    'PYMODULE'),
   ('src.ui.settings_dialog',
    'C:\\YAI-DEV\\00. PER\\Dev\\T365\\src\\ui\\settings_dialog.py',

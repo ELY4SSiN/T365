@@ -463,3 +463,56 @@ def test_offline_printer_handled_gracefully(tmp_path: Path):
     assert snap.online is False
     assert snap.state == PrinterState.OFFLINE
     assert any(a.category == "offline" for a in snap.alerts)
+
+
+def test_mobile_web_server_and_phonebox_payloads():
+    import requests
+    from src.mobile.phonebox_client import PhoneBoxBridge
+    from src.mobile.web_server import MobileWebServer
+
+    srv = MobileWebServer(port=0, printer_ip="192.168.1.58")
+    # Pick a free high port
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        free_port = s.getsockname()[1]
+
+    ok, err = srv.start(port=free_port)
+    assert ok, err
+    try:
+        snap = PrinterSnapshot(
+            timestamp=datetime.now().astimezone(),
+            online=True,
+            state=PrinterState.READY,
+            state_reason="Plotter ready",
+            printer_ip="192.168.1.58",
+            jobs_completed=20,
+        )
+        srv.publish_snapshot(snap)
+        r_html = requests.get(f"http://127.0.0.1:{free_port}/", timeout=3)
+        assert r_html.status_code == 200
+        assert "HP DesignJet T630" in r_html.text
+
+        r_json = requests.get(f"http://127.0.0.1:{free_port}/api/snapshot", timeout=3)
+        assert r_json.status_code == 200
+        data = r_json.json()
+        assert data["online"] is True
+        assert data["jobs_completed"] == 20
+
+        r_manifest = requests.get(f"http://127.0.0.1:{free_port}/manifest.json", timeout=3)
+        assert r_manifest.status_code == 200
+    finally:
+        srv.stop()
+
+    # Verify PhoneBox bridge enqueues expected keys cleanly without crashing when offline
+    pb = PhoneBoxBridge(enabled=True, base_url="http://127.0.0.1:1")
+    pb.push_snapshot(snap)
+    pb.send_notification(
+        AlertEvent(
+            title="Print Job Finished",
+            message="Plan.dwg printed",
+            severity=AlertSeverity.INFO,
+            category="job_finished",
+        )
+    )
+    pb.close()

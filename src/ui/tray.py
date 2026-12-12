@@ -20,6 +20,7 @@ class SystemTrayController(QObject):
     show_requested = Signal()
     refresh_requested = Signal()
     open_ews_requested = Signal()
+    phone_requested = Signal()
     settings_requested = Signal()
     toggle_mute_requested = Signal(bool)
     quit_requested = Signal()
@@ -41,6 +42,10 @@ class SystemTrayController(QObject):
         self.act_ews = QAction("Open Printer Web Interface", self._menu)
         self.act_ews.triggered.connect(self.open_ews_requested.emit)
         self._menu.addAction(self.act_ews)
+
+        self.act_phone = QAction("Phone Dashboard / QR Code...", self._menu)
+        self.act_phone.triggered.connect(self.phone_requested.emit)
+        self._menu.addAction(self.act_phone)
 
         self._menu.addSeparator()
 

@@ -17,6 +17,7 @@ echo Building standalone Windows executable with PyInstaller...
   --hidden-import "win32print" ^
   --hidden-import "pywintypes" ^
   --hidden-import "win32timezone" ^
+  --hidden-import "qrcode" ^
   --exclude-module "PySide6.QtWebEngineCore" ^
   --exclude-module "PySide6.QtWebEngineWidgets" ^
   --exclude-module "PySide6.QtWebEngineQuick" ^

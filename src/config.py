@@ -65,6 +65,14 @@ class AppSettings:
     enable_snmp: bool = True
     enable_ipp: bool = True
     enable_spooler: bool = True
+    # Mobile Web Dashboard (LAN PWA)
+    mobile_server_enabled: bool = True
+    mobile_server_port: int = 8780
+    # ersinkoc/phonebox local webhook/push integration
+    phonebox_enabled: bool = False
+    phonebox_url: str = "http://127.0.0.1:8765"
+    phonebox_notify_page: str = ""
+    phonebox_webhook_token: str = ""
 
     def clamp(self) -> None:
         self.poll_interval_seconds = max(3, min(60, int(self.poll_interval_seconds)))
@@ -76,6 +84,10 @@ class AppSettings:
             self.theme = "dark"
         self.printer_ip = self.printer_ip.strip() or "192.168.1.58"
         self.snmp_community = self.snmp_community.strip() or "public"
+        self.mobile_server_port = max(1024, min(65535, int(self.mobile_server_port)))
+        self.phonebox_url = (self.phonebox_url.strip() or "http://127.0.0.1:8765").rstrip("/")
+        self.phonebox_notify_page = self.phonebox_notify_page.strip()
+        self.phonebox_webhook_token = self.phonebox_webhook_token.strip()
 
 
 def load_settings() -> AppSettings:
@@ -99,7 +111,10 @@ def save_settings(settings: AppSettings) -> None:
     settings.clamp()
     path = get_settings_path()
     try:
-        path.write_text(json.dumps(asdict(settings), indent=2), encoding="utf-8")
+        data = asdict(settings)
+        # Never persist optional remote webhook tokens in plaintext on disk
+        data.pop("phonebox_webhook_token", None)
+        path.write_text(json.dumps(data, indent=2), encoding="utf-8")
     except Exception as exc:
         logger.error("Failed to save settings to %s: %s", path, exc)
 

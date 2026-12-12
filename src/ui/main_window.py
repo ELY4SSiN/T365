@@ -34,11 +34,14 @@ from PySide6.QtWidgets import (
 
 from src.alerts.notifier import AlertEvent, AlertManager, play_alert_sound
 from src.config import AppSettings, get_logs_dir, save_settings
+from src.mobile.phonebox_client import PhoneBoxBridge
+from src.mobile.web_server import MobileWebServer
 from src.models import AlertSeverity, JobRecord, JobStatus, PrinterSnapshot, PrinterState
 from src.monitor.job_tracker import format_duration
 from src.monitor.tls_trust import LocalCertTrustStore
 from src.monitor.worker import MonitorWorker
 from src.ui.icons import create_plotter_icon
+from src.ui.phone_dialog import PhoneCompanionDialog
 from src.ui.settings_dialog import SettingsDialog
 from src.ui.theme import ThemePalette, build_stylesheet, get_palette
 from src.ui.tray import SystemTrayController
@@ -72,6 +75,18 @@ class MainWindow(QMainWindow):
             sound_enabled=settings.sound_alerts_enabled,
             notify_job_events=settings.notify_job_events,
         )
+        self.mobile_server = MobileWebServer(
+            port=settings.mobile_server_port,
+            printer_ip=settings.printer_ip,
+        )
+        self.phonebox = PhoneBoxBridge(
+            enabled=settings.phonebox_enabled,
+            base_url=settings.phonebox_url,
+            notify_page=settings.phonebox_notify_page,
+            webhook_token=settings.phonebox_webhook_token,
+        )
+        if settings.mobile_server_enabled:
+            self.mobile_server.start(settings.mobile_server_port)
         self._last_snapshot: Optional[PrinterSnapshot] = None
         self._displayed_records: list[JobRecord] = []
         self._last_success_time: Optional[datetime] = None
@@ -137,6 +152,11 @@ class MainWindow(QMainWindow):
         self.theme_btn = QPushButton("Light Mode" if self.settings.theme == "dark" else "Dark Mode")
         self.theme_btn.clicked.connect(self.toggle_theme)
         hl.addWidget(self.theme_btn)
+
+        self.phone_btn = QPushButton("Phone / QR")
+        self.phone_btn.setToolTip("Open dashboard on your phone (QR code) or link PhoneBox")
+        self.phone_btn.clicked.connect(self.open_phone_companion)
+        hl.addWidget(self.phone_btn)
 
         self.ews_btn = QPushButton("Web UI")
         self.ews_btn.setToolTip("Open HP Embedded Web Server in browser")
@@ -288,6 +308,7 @@ class MainWindow(QMainWindow):
         self.tray_ctrl.show_requested.connect(self.bring_to_front)
         self.tray_ctrl.refresh_requested.connect(self.trigger_manual_refresh)
         self.tray_ctrl.open_ews_requested.connect(self.open_printer_web_ui)
+        self.tray_ctrl.phone_requested.connect(self.open_phone_companion)
         self.tray_ctrl.settings_requested.connect(self.open_settings)
         self.tray_ctrl.toggle_mute_requested.connect(self._on_tray_mute_toggled)
         self.tray_ctrl.quit_requested.connect(self.quit_application)
@@ -335,6 +356,35 @@ class MainWindow(QMainWindow):
 
     def open_logs_folder(self) -> None:
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(get_logs_dir())))
+
+    def open_phone_companion(self) -> None:
+        dlg = PhoneCompanionDialog(
+            settings=self.settings,
+            web_server=self.mobile_server,
+            phonebox=self.phonebox,
+            on_apply=self._apply_mobile_settings,
+            parent=self,
+        )
+        dlg.exec()
+
+    def _apply_mobile_settings(self, new_settings: AppSettings) -> None:
+        self.settings = new_settings
+        save_settings(self.settings)
+        self.mobile_server.printer_ip = self.settings.printer_ip
+        if self.settings.mobile_server_enabled:
+            if not self.mobile_server.is_running or self.mobile_server.port != self.settings.mobile_server_port:
+                self.mobile_server.start(self.settings.mobile_server_port)
+        else:
+            self.mobile_server.stop()
+        self.phonebox.configure(
+            enabled=self.settings.phonebox_enabled,
+            base_url=self.settings.phonebox_url,
+            notify_page=self.settings.phonebox_notify_page,
+            webhook_token=self.settings.phonebox_webhook_token,
+        )
+        if self._last_snapshot is not None:
+            self.mobile_server.publish_snapshot(self._last_snapshot)
+            self.phonebox.push_snapshot(self._last_snapshot)
 
     def open_settings(self) -> None:
         dlg = SettingsDialog(
@@ -400,6 +450,8 @@ class MainWindow(QMainWindow):
             return
 
         # Clean shutdown
+        self.mobile_server.stop()
+        self.phonebox.close()
         self.request_stop_worker.emit()
         self._worker_thread.quit()
         self._worker_thread.wait(3000)
@@ -417,13 +469,20 @@ class MainWindow(QMainWindow):
         self.refresh_btn.setEnabled(True)
         self.refresh_btn.setText("Refresh Now")
 
+    def _dispatch_notification(self, event: AlertEvent) -> None:
+        self.tray_ctrl.show_alert(event)
+        self.mobile_server.publish_alert(event)
+        self.phonebox.send_notification(event, sound_enabled=self.settings.sound_alerts_enabled)
+
     def _on_snapshot_ready(self, snapshot: PrinterSnapshot) -> None:
         self._last_snapshot = snapshot
         if snapshot.online:
             self._last_success_time = snapshot.timestamp
         self._render_snapshot(snapshot)
         self.tray_ctrl.update_from_snapshot(snapshot)
-        self.alert_manager.evaluate(snapshot, dispatch=self.tray_ctrl.show_alert)
+        self.mobile_server.publish_snapshot(snapshot)
+        self.phonebox.push_snapshot(snapshot)
+        self.alert_manager.evaluate(snapshot, dispatch=self._dispatch_notification)
 
     def _render_snapshot(self, snap: PrinterSnapshot) -> None:
         p = self.palette_tokens
