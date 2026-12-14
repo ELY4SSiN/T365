@@ -113,6 +113,7 @@ class IppPrinterClient:
         self.port = port
         self.timeout = timeout
         self._session = requests.Session()
+        self._session.trust_env = False
 
     def reconfigure(self, host: str) -> None:
         self.host = host

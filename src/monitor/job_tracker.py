@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Optional
 
 from src.config import get_db_path
+from src.i18n import tr, tr_job_status, tr_setting_token
 from src.models import (
     ActivePrintJob,
     AlertSeverity,
@@ -345,9 +346,9 @@ class JobTracker:
                         JobNotificationEvent(
                             event_type="created",
                             record_id=f"device:{token}",
-                            filename="Network Print Job",
-                            title="Network Print Job Started",
-                            message="Plotter started processing a network print job from another device.",
+                            filename=tr("jev_net_started_title"),
+                            title=tr("jev_net_started_title"),
+                            message=tr("jev_net_started_msg"),
                             severity=AlertSeverity.INFO,
                         )
                     )
@@ -399,11 +400,11 @@ class JobTracker:
                     meta = []
                     target = self._target_sheets(sj.total_pages, sj.copies, sj.pages_printed)
                     if target > 1:
-                        meta.append(f"{target} sheets/copies")
+                        meta.append(tr("copies_n", n=target))
                     if sj.paper_form:
                         meta.append(sj.paper_form)
                     if sj.color_mode:
-                        meta.append(sj.color_mode)
+                        meta.append(tr_setting_token(sj.color_mode))
                     if sj.resolution:
                         meta.append(sj.resolution)
                     meta_str = f" ({' · '.join(meta)})" if meta else ""
@@ -412,8 +413,8 @@ class JobTracker:
                             event_type="created",
                             record_id=rec_id,
                             filename=sj.display_filename,
-                            title="Print Job Created",
-                            message=f"{sj.display_filename}{meta_str} — {sj.mapped_status.value}",
+                            title=tr("jev_created_title"),
+                            message=f"{sj.display_filename}{meta_str} — {tr_job_status(sj.mapped_status)}",
                             severity=AlertSeverity.INFO,
                         )
                     )
@@ -458,8 +459,8 @@ class JobTracker:
                                     event_type="cancelled",
                                     record_id=rec_id,
                                     filename=prev.filename,
-                                    title="Print Job Cancelled",
-                                    message=f"{prev.filename} is being cancelled in Windows queue.",
+                                    title=tr("jev_cancelled_title"),
+                                    message=tr("jev_cancelled_win", name=prev.filename),
                                     severity=AlertSeverity.WARNING,
                                 )
                             )
@@ -469,19 +470,20 @@ class JobTracker:
                                     event_type="failed",
                                     record_id=rec_id,
                                     filename=prev.filename,
-                                    title="Print Job Failed",
+                                    title=tr("jev_failed_title"),
                                     message=f"{prev.filename}: {sj.status_text}",
                                     severity=AlertSeverity.ERROR,
                                 )
                             )
                         else:
+                            st_lbl = tr_job_status(sj.mapped_status)
                             job_events.append(
                                 JobNotificationEvent(
                                     event_type="updated",
                                     record_id=rec_id,
                                     filename=prev.filename,
-                                    title=f"Print Job Updated — {sj.mapped_status.value}",
-                                    message=f"{prev.filename}: {old_status.value} → {sj.mapped_status.value}",
+                                    title=tr("jev_updated_state_title", state=st_lbl),
+                                    message=f"{prev.filename}: {tr_job_status(old_status)} → {st_lbl}",
                                     severity=AlertSeverity.WARNING if sj.mapped_status == JobStatus.PAUSED else AlertSeverity.INFO,
                                 )
                             )
@@ -489,15 +491,15 @@ class JobTracker:
                         target = self._target_sheets(prev.total_pages, prev.copies, prev.pages_printed)
                         if target > 0:
                             pct = int(round((prev.hardware_sheets_done / target) * 100))
-                            msg = f"{prev.filename}: Sheet {prev.hardware_sheets_done} of {target} physically printed ({pct}%)"
+                            msg = tr("jev_progress_hw", name=prev.filename, done=prev.hardware_sheets_done, total=target, pct=pct)
                         else:
-                            msg = f"{prev.filename}: {prev.hardware_sheets_done} sheet(s) physically printed"
+                            msg = tr("jev_progress_hw_open", name=prev.filename, done=prev.hardware_sheets_done)
                         job_events.append(
                             JobNotificationEvent(
                                 event_type="updated",
                                 record_id=rec_id,
                                 filename=prev.filename,
-                                title="Print Progress Updated",
+                                title=tr("jev_progress_title"),
                                 message=msg,
                                 severity=AlertSeverity.INFO,
                             )
@@ -505,15 +507,15 @@ class JobTracker:
                     elif prev.pages_printed > old_pages and prev.hardware_sheets_done == 0:
                         target = self._target_sheets(prev.total_pages, prev.copies, prev.pages_printed)
                         if target > 1:
-                            msg = f"{prev.filename}: Spooler sent sheet {prev.pages_printed} of {target} to plotter"
+                            msg = tr("jev_progress_spool", name=prev.filename, sent=prev.pages_printed, total=target)
                         else:
-                            msg = f"{prev.filename}: Spooler sent {prev.pages_printed} sheet(s) to plotter"
+                            msg = tr("jev_progress_spool_open", name=prev.filename, sent=prev.pages_printed)
                         job_events.append(
                             JobNotificationEvent(
                                 event_type="updated",
                                 record_id=rec_id,
                                 filename=prev.filename,
-                                title="Print Job Updated",
+                                title=tr("jev_progress_title"),
                                 message=msg,
                                 severity=AlertSeverity.INFO,
                             )
@@ -560,15 +562,15 @@ class JobTracker:
                 if can_notify and ver_job.hardware_sheets_done > old_hw:
                     if target > 0:
                         pct = int(round((ver_job.hardware_sheets_done / target) * 100))
-                        msg = f"{ver_job.filename}: Sheet {ver_job.hardware_sheets_done} of {target} physically printed ({pct}%)"
+                        msg = tr("jev_progress_hw", name=ver_job.filename, done=ver_job.hardware_sheets_done, total=target, pct=pct)
                     else:
-                        msg = f"{ver_job.filename}: {ver_job.hardware_sheets_done} sheet(s) physically printed"
+                        msg = tr("jev_progress_hw_open", name=ver_job.filename, done=ver_job.hardware_sheets_done)
                     job_events.append(
                         JobNotificationEvent(
                             event_type="updated",
                             record_id=ver_job.record_id,
                             filename=ver_job.filename,
-                            title="Print Progress Updated",
+                            title=tr("jev_progress_title"),
                             message=msg,
                             severity=AlertSeverity.INFO,
                         )
@@ -637,8 +639,8 @@ class JobTracker:
                             event_type="updated",
                             record_id=tracked.record_id,
                             filename=tracked.filename,
-                            title="Print Job Sent to Plotter",
-                            message=f"{tracked.filename} finished spooling — awaiting plotter hardware confirmation.",
+                            title=tr("jev_sent_title"),
+                            message=tr("jev_sent_msg", name=tracked.filename),
                             severity=AlertSeverity.INFO,
                         )
                     )
@@ -838,8 +840,8 @@ class JobTracker:
                     event_type="finished",
                     record_id=rec.record_id,
                     filename=rec.filename,
-                    title="Print Job Finished",
-                    message=f"{rec.filename} printed successfully{extra}.",
+                    title=tr("jev_finished_title"),
+                    message=tr("jev_finished_msg", name=rec.filename, extra=extra),
                     severity=AlertSeverity.INFO,
                 )
             )
@@ -849,8 +851,8 @@ class JobTracker:
                     event_type="cancelled",
                     record_id=rec.record_id,
                     filename=rec.filename,
-                    title="Print Job Cancelled",
-                    message=f"{rec.filename} was cancelled{extra}.",
+                    title=tr("jev_cancelled_title"),
+                    message=tr("jev_cancelled_done", name=rec.filename, extra=extra),
                     severity=AlertSeverity.WARNING,
                 )
             )
@@ -860,8 +862,8 @@ class JobTracker:
                     event_type="failed",
                     record_id=rec.record_id,
                     filename=rec.filename,
-                    title="Print Job Failed",
-                    message=f"{rec.filename} failed — {rec.status_detail or 'Hardware error'}.",
+                    title=tr("jev_failed_title"),
+                    message=tr("jev_failed_done", name=rec.filename, detail=rec.status_detail or "Erreur"),
                     severity=AlertSeverity.ERROR,
                 )
             )
@@ -876,22 +878,17 @@ class JobTracker:
     ) -> tuple[Optional[int], str, Optional[int]]:
         """Compute accurate progress % and ETA preferring hardware sheets when available."""
         target_total = 0
-        unit_label = "pages"
+        is_copies = False
         if total_pages > 0:
             target_total = total_pages
-            unit_label = "pages"
         elif copies > 1 and pages_printed <= copies:
             target_total = copies
-            unit_label = "copies"
+            is_copies = True
 
         if target_total > 0:
-            # Prefer physical hardware sheets completed if we have live SNMP delta
             if hardware_sheets_done > 0:
                 pct = max(0, min(100, int(round((hardware_sheets_done / target_total) * 100))))
-                label = (
-                    f"Physical sheet {hardware_sheets_done} of {target_total} printed ({pct}%) "
-                    f"· Spooler sent {pages_printed}/{target_total}"
-                )
+                label = tr("prog_hw", done=hardware_sheets_done, total=target_total, pct=pct, sent=pages_printed)
                 eta: Optional[int] = None
                 if elapsed_seconds and elapsed_seconds > 10 and 0 < hardware_sheets_done < target_total:
                     sec_per_sheet = elapsed_seconds / float(hardware_sheets_done)
@@ -899,7 +896,7 @@ class JobTracker:
                 return pct, label, eta
 
             pct = max(0, min(100, int(round((pages_printed / target_total) * 100))))
-            label = f"Spooler sheet {pages_printed} of {target_total} {unit_label} ({pct}%)"
+            label = tr("prog_spool_copies" if is_copies else "prog_spool_pages", sent=pages_printed, total=target_total, pct=pct)
             eta = None
             if elapsed_seconds and elapsed_seconds > 10 and 0 < pages_printed < target_total:
                 sec_per_sheet = elapsed_seconds / float(pages_printed)
@@ -907,10 +904,10 @@ class JobTracker:
             return pct, label, eta
 
         if hardware_sheets_done > 0:
-            return None, f"{hardware_sheets_done} physical sheet(s) printed so far", None
+            return None, tr("prog_hw_only", done=hardware_sheets_done), None
         if pages_printed > 0:
-            return None, f"Printing sheet {pages_printed} (total sheets not declared by driver)", None
-        return None, "Active plotting on printer hardware", None
+            return None, tr("prog_spool_only", sent=pages_printed), None
+        return None, tr("prog_active"), None
 
     def _build_active_jobs_list(
         self,
@@ -1038,13 +1035,13 @@ class JobTracker:
                 hw_done = max(0, total_impressions - self._network_job_baseline_impressions)
             active_list.append(
                 ActivePrintJob(
-                    filename="Active Network Print Job (filename not exposed by printer)",
+                    filename=tr("net_job_name"),
                     status=JobStatus.PRINTING,
                     pages_printed=hw_done,
                     total_pages=0,
                     hardware_sheets_done=hw_done,
                     progress_percent=None,
-                    progress_label=f"Hardware state: {dev_state or 'Processing'} ({format_duration(elapsed)})",
+                    progress_label=tr("hw_state_elapsed", state=dev_state or "Processing", dur=format_duration(elapsed)),
                     started_at=started,
                     user_name="",
                     source="Printer EWS (/Jobs/JobList)",

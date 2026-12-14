@@ -50,7 +50,7 @@ MOBILE_DASHBOARD_HTML = r"""<!DOCTYPE html>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<title>HP DesignJet T630 — Mobile Monitor</title>
+<title>HP DesignJet T630 — Moniteur Mobile</title>
 <style>
   :root {
     --bg: #0F141B; --card: #161D27; --card2: #1C2532; --border: #263244;
@@ -180,12 +180,12 @@ MOBILE_DASHBOARD_HTML = r"""<!DOCTYPE html>
 <header>
   <div class="h-title">
     <h1 id="model">HP DesignJet T630 36-in</h1>
-    <div class="h-sub" id="sub">Connecting to desktop monitor...</div>
+    <div class="h-sub" id="sub">Connexion au moniteur PC...</div>
   </div>
   <div class="pills">
-    <span class="pill p-neutral" id="conn-pill">Connecting</span>
+    <span class="pill p-neutral" id="conn-pill">Connexion</span>
     <span class="pill p-neutral" id="state-pill">...</span>
-    <button class="btn" id="sound-btn" title="Play sound & vibration on job/error alerts">🔔 Sound</button>
+    <button class="btn" id="sound-btn" title="Son et vibration lors des alertes">🔔 Alertes</button>
     <button class="btn" id="theme-btn">☀</button>
   </div>
 </header>
@@ -194,24 +194,24 @@ MOBILE_DASHBOARD_HTML = r"""<!DOCTYPE html>
   <section id="alerts-card" class="card" style="display:none"></section>
 
   <section class="kpis">
-    <div class="kpi"><div class="sec-title">Waiting</div><div class="kpi-val" id="k-wait">—</div><div class="kpi-sub">Spooler queue</div></div>
-    <div class="kpi"><div class="sec-title">Completed</div><div class="kpi-val" id="k-done" style="color:var(--ok)">—</div><div class="kpi-sub">Verified</div></div>
-    <div class="kpi"><div class="sec-title">Failed / Cancel</div><div class="kpi-val" id="k-fail">—</div><div class="kpi-sub">History</div></div>
-    <div class="kpi"><div class="sec-title">Impressions</div><div class="kpi-val" id="k-imp">—</div><div class="kpi-sub">Hardware count</div></div>
+    <div class="kpi"><div class="sec-title" id="t-wait">En attente</div><div class="kpi-val" id="k-wait">—</div><div class="kpi-sub" id="ts-wait">File Windows</div></div>
+    <div class="kpi"><div class="sec-title" id="t-done">Terminées</div><div class="kpi-val" id="k-done" style="color:var(--ok)">—</div><div class="kpi-sub" id="ts-done">Confirmées</div></div>
+    <div class="kpi"><div class="sec-title" id="t-fail">Échecs / Annul.</div><div class="kpi-val" id="k-fail">—</div><div class="kpi-sub" id="ts-fail">Historique</div></div>
+    <div class="kpi"><div class="sec-title" id="t-imp">Impressions</div><div class="kpi-val" id="k-imp">—</div><div class="kpi-sub" id="ts-imp">Compteur SNMP</div></div>
   </section>
 
   <section class="card">
     <div class="card-hdr">
-      <span class="sec-title">Active Print Jobs</span>
+      <span class="sec-title" id="t-active">Tâches d'impression actives</span>
       <div class="pills" id="active-pills"></div>
     </div>
-    <div id="active-body"><div class="h-sub">Waiting for live status...</div></div>
+    <div id="active-body"><div class="h-sub">En attente des données en direct...</div></div>
   </section>
 
   <div class="grid2">
     <section class="card">
       <div class="card-hdr">
-        <span class="sec-title">Ink Cartridges (HP 712)</span>
+        <span class="sec-title" id="t-inks">Cartouches d'encre (HP 712)</span>
         <span class="h-sub" id="ink-src"></span>
       </div>
       <div id="inks-body"></div>
@@ -220,7 +220,7 @@ MOBILE_DASHBOARD_HTML = r"""<!DOCTYPE html>
 
     <section class="card">
       <div class="card-hdr">
-        <span class="sec-title">Paper Roll &amp; Media</span>
+        <span class="sec-title" id="t-media">Rouleau &amp; papier</span>
         <span class="pill p-neutral" id="roll-pill">—</span>
       </div>
       <div id="media-body"></div>
@@ -229,15 +229,15 @@ MOBILE_DASHBOARD_HTML = r"""<!DOCTYPE html>
 
   <section class="card" id="history-card">
     <div class="card-hdr">
-      <span class="sec-title">Verified Job History</span>
+      <span class="sec-title" id="t-hist">Historique vérifié</span>
       <span class="h-sub" id="hist-count"></span>
     </div>
-    <input class="search" id="hist-search" type="search" placeholder="Search filename, status, or user...">
+    <input class="search" id="hist-search" type="search" placeholder="Rechercher un fichier, statut ou utilisateur...">
     <div id="hist-body"></div>
   </section>
 </main>
 
-<footer id="footer-sources">Live stream connecting...</footer>
+<footer id="footer-sources">Connexion au flux en direct...</footer>
 <div id="toast-wrap"></div>
 
 <script>
@@ -262,7 +262,8 @@ let soundOn = localStorage.getItem('t630_sound') === '1';
 const soundBtn = document.getElementById('sound-btn');
 function updateSoundBtn() {
   soundBtn.classList.toggle('active', soundOn);
-  soundBtn.textContent = soundOn ? '🔔 Alerts ON' : '🔕 Alerts';
+  const isEn = lastSnap && lastSnap.lang === 'en';
+  soundBtn.textContent = soundOn ? (isEn ? '🔔 Alerts ON' : '🔔 Alertes ON') : (isEn ? '🔕 Alerts' : '🔕 Alertes');
 }
 updateSoundBtn();
 soundBtn.onclick = () => {
@@ -319,14 +320,30 @@ document.getElementById('hist-search').addEventListener('input', () => { if (las
 
 function render(s) {
   lastSnap = s;
+  const fr = s.lang !== 'en';
+  updateSoundBtn();
+  document.getElementById('t-wait').textContent = fr ? 'En attente' : 'Waiting';
+  document.getElementById('ts-wait').textContent = fr ? 'File Windows' : 'Spooler queue';
+  document.getElementById('t-done').textContent = fr ? 'Terminées' : 'Completed';
+  document.getElementById('ts-done').textContent = fr ? 'Confirmées' : 'Verified';
+  document.getElementById('t-fail').textContent = fr ? 'Échecs / Annul.' : 'Failed / Cancel';
+  document.getElementById('ts-fail').textContent = fr ? 'Historique' : 'History';
+  document.getElementById('t-imp').textContent = 'Impressions';
+  document.getElementById('ts-imp').textContent = fr ? 'Compteur SNMP' : 'Hardware count';
+  document.getElementById('t-active').textContent = fr ? "Tâches d'impression actives" : 'Active Print Jobs';
+  document.getElementById('t-inks').textContent = fr ? "Cartouches d'encre (HP 712)" : 'Ink Cartridges (HP 712)';
+  document.getElementById('t-media').textContent = fr ? 'Rouleau & papier' : 'Paper Roll & Media';
+  document.getElementById('t-hist').textContent = fr ? 'Historique vérifié' : 'Verified Job History';
+  document.getElementById('hist-search').placeholder = fr ? 'Rechercher un fichier, statut ou utilisateur...' : 'Search filename, status, or user...';
+
   document.getElementById('model').textContent = s.model_name || 'HP DesignJet T630 36-in';
-  document.getElementById('sub').textContent = `${s.printer_ip} · Updated ${s.time_short || '—'}`;
+  document.getElementById('sub').textContent = `${s.printer_ip} · ${fr ? 'Màj' : 'Updated'} ${s.time_short || '—'}`;
   const cp = document.getElementById('conn-pill');
   cp.className = 'pill ' + (s.online ? 'p-ok' : 'p-err');
-  cp.textContent = s.online ? '● ONLINE' : '● OFFLINE';
+  cp.textContent = s.online ? (fr ? '● EN LIGNE' : '● ONLINE') : (fr ? '● HORS LIGNE' : '● OFFLINE');
   const sp = document.getElementById('state-pill');
   sp.className = 'pill ' + statusClass(s.state);
-  sp.textContent = (s.state || 'Unknown').toUpperCase();
+  sp.textContent = (s.state_label || s.state || '—').toUpperCase();
 
   // Alerts
   const ac = document.getElementById('alerts-card');
@@ -347,19 +364,19 @@ function render(s) {
   const kf = document.getElementById('k-fail');
   kf.textContent = s.jobs_failed_or_cancelled;
   kf.style.color = s.jobs_failed_or_cancelled > 0 ? 'var(--err)' : '';
-  document.getElementById('k-imp').textContent = s.total_impressions != null ? Number(s.total_impressions).toLocaleString() : '—';
+  document.getElementById('k-imp').textContent = s.total_impressions != null ? Number(s.total_impressions).toLocaleString(fr ? 'fr-FR' : 'en-US') : '—';
 
   // Active jobs
   const jobs = s.active_jobs || [];
   const ap = document.getElementById('active-pills');
   const ab = document.getElementById('active-body');
   if (!jobs.length) {
-    ap.innerHTML = `<span class="pill ${s.online ? 'p-ok' : 'p-neutral'}">${s.online ? 'Idle' : 'Offline'}</span>`;
-    ab.innerHTML = `<div class="job-name">${s.online ? 'No active print job' : 'Printer unreachable'}</div><div class="h-sub" style="margin-top:4px">${s.online ? 'Plotter is idle and ready for incoming drawings.' : esc(s.last_error)}</div>`;
+    ap.innerHTML = `<span class="pill ${s.online ? 'p-ok' : 'p-neutral'}">${s.online ? (fr ? 'Inactif' : 'Idle') : (fr ? 'Hors ligne' : 'Offline')}</span>`;
+    ab.innerHTML = `<div class="job-name">${s.online ? (fr ? 'Aucune impression en cours' : 'No active print job') : (fr ? 'Imprimante inaccessible' : 'Printer unreachable')}</div><div class="h-sub" style="margin-top:4px">${s.online ? (fr ? 'Le traceur est prêt pour vos plans AutoCAD.' : 'Plotter is idle and ready.') : esc(s.last_error)}</div>`;
   } else {
     const j0 = jobs[0];
-    ap.innerHTML = (jobs.length > 1 ? `<span class="pill p-info">${jobs.length} Active Jobs</span>` : '') +
-      `<span class="pill ${statusClass(j0.status)}">${esc(j0.status)}</span>`;
+    ap.innerHTML = (jobs.length > 1 ? `<span class="pill p-info">${jobs.length} ${fr ? 'tâches actives' : 'Active Jobs'}</span>` : '') +
+      `<span class="pill ${statusClass(j0.status)}">${esc(j0.status_label || j0.status)}</span>`;
 
     const barHtml = j0.progress_percent != null
       ? `<div class="bar-fill" style="width:${j0.progress_percent}%;background:var(--accent)"></div>`
@@ -371,30 +388,31 @@ function render(s) {
       const done = Math.min(totalSheets, j0.hardware_sheets_done || 0);
       const pills = [];
       for (let i = 1; i <= totalSheets; i++) {
-        if (i <= done) pills.push(`<span class="pill p-ok">Sheet ${i} ✓</span>`);
-        else if (i === done + 1 && j0.status === 'Printing') pills.push(`<span class="pill p-info">Sheet ${i} Printing</span>`);
-        else if (i <= j0.pages_printed) pills.push(`<span class="pill p-info" style="opacity:.8">Sheet ${i} Buffered</span>`);
-        else pills.push(`<span class="pill p-neutral">Sheet ${i} Waiting</span>`);
+        const sh = fr ? 'Feuille' : 'Sheet';
+        if (i <= done) pills.push(`<span class="pill p-ok">${sh} ${i} ✓</span>`);
+        else if (i === done + 1 && j0.status === 'Printing') pills.push(`<span class="pill p-info">${sh} ${i} ${fr ? 'Impression' : 'Printing'}</span>`);
+        else if (i <= j0.pages_printed) pills.push(`<span class="pill p-info" style="opacity:.8">${sh} ${i} ${fr ? 'En tampon' : 'Buffered'}</span>`);
+        else pills.push(`<span class="pill p-neutral">${sh} ${i} ${fr ? 'En attente' : 'Waiting'}</span>`);
       }
-      sheetsHtml = `<div class="sub-box"><div class="tile-k">PER-SHEET PROGRESS (${done}/${totalSheets} physical · ${j0.pages_printed}/${totalSheets} sent)</div><div class="sheets">${pills.join('')}</div></div>`;
+      sheetsHtml = `<div class="sub-box"><div class="tile-k">${fr ? 'PROGRESSION PAR FEUILLE' : 'PER-SHEET PROGRESS'} (${done}/${totalSheets} · ${fr ? 'spouleur' : 'sent'} ${j0.pages_printed}/${totalSheets})</div><div class="sheets">${pills.join('')}</div></div>`;
     }
 
     const dims = (j0.paper_width_mm && j0.paper_length_mm) ? `${j0.paper_width_mm} × ${j0.paper_length_mm} mm` : '';
-    const paper = j0.paper_form ? (dims ? `${j0.paper_form} (${dims})` : j0.paper_form) : (dims || 'Roll / Default');
-    const settings = [j0.color_mode, j0.resolution, j0.orientation].filter(Boolean).join(' · ') || 'Default';
+    const paper = j0.paper_form ? (dims ? `${j0.paper_form} (${dims})` : j0.paper_form) : (dims || (fr ? 'Rouleau / Défaut' : 'Roll / Default'));
+    const settings = [j0.color_mode, j0.resolution, j0.orientation].filter(Boolean).join(' · ') || (fr ? 'Défaut' : 'Default');
     const sheetsTxt = j0.total_pages > 0
-      ? (j0.hardware_sheets_done > 0 ? `${j0.hardware_sheets_done}/${j0.total_pages} printed` : `${j0.pages_printed}/${j0.total_pages} sent`)
-      : (j0.pages_printed > 0 ? `${j0.pages_printed} sent` : '—');
-    const elapsedTxt = j0.eta ? `${j0.elapsed} (ETA ~${j0.eta})` : (j0.elapsed || '—');
+      ? (j0.hardware_sheets_done > 0 ? `${j0.hardware_sheets_done}/${j0.total_pages} ${fr ? 'imprimées' : 'printed'}` : `${j0.pages_printed}/${j0.total_pages} ${fr ? 'envoyées' : 'sent'}`)
+      : (j0.pages_printed > 0 ? `${j0.pages_printed} ${fr ? 'envoyées' : 'sent'}` : '—');
+    const elapsedTxt = j0.eta ? `${j0.elapsed} (${fr ? 'Restant' : 'ETA'} ~${j0.eta})` : (j0.elapsed || '—');
     const userTxt = [j0.user_name, j0.started_at].filter(Boolean).join(' · ') || '—';
-    const qTxt = [j0.spooler_job_id ? `Job #${j0.spooler_job_id}` : '', j0.datatype, j0.printer_job_state].filter(Boolean).join(' · ') || '—';
+    const qTxt = [j0.spooler_job_id ? `#${j0.spooler_job_id}` : '', j0.datatype, j0.printer_job_state].filter(Boolean).join(' · ') || '—';
 
     let extraHtml = '';
     if (jobs.length > 1) {
-      extraHtml = `<div class="sub-box"><div class="tile-k">NEXT IN QUEUE (${jobs.length - 1})</div>` +
+      extraHtml = `<div class="sub-box"><div class="tile-k">${fr ? 'TÂCHES SUIVANTES' : 'NEXT IN QUEUE'} (${jobs.length - 1})</div>` +
         jobs.slice(1).map((ej, idx) => {
-          const meta = [ej.paper_form, ej.copies > 1 ? `${ej.copies} copies` : (ej.total_pages ? `${ej.total_pages} pg` : ''), ej.color_mode, ej.resolution].filter(Boolean).join(' · ');
-          return `<div class="q-row"><div><div class="hist-fn">#${ej.queue_position || idx + 2} ${esc(ej.filename)}</div><div class="hist-meta">${esc(meta || ej.progress_label)}</div></div><span class="pill ${statusClass(ej.status)}">${esc(ej.status)}</span></div>`;
+          const meta = [ej.paper_form, ej.copies > 1 ? `${ej.copies} copies` : (ej.total_pages ? `${ej.total_pages} p.` : ''), ej.color_mode, ej.resolution].filter(Boolean).join(' · ');
+          return `<div class="q-row"><div><div class="hist-fn">#${ej.queue_position || idx + 2} ${esc(ej.filename)}</div><div class="hist-meta">${esc(meta || ej.progress_label)}</div></div><span class="pill ${statusClass(ej.status)}">${esc(ej.status_label || ej.status)}</span></div>`;
         }).join('') + `</div>`;
     }
 
@@ -405,12 +423,12 @@ function render(s) {
       <div class="meta-line"><span>${esc(j0.progress_label)}</span><span>${esc(j0.source)}</span></div>
       ${sheetsHtml}
       <div class="sub-box"><div class="tiles">
-        <div><div class="tile-k">PAPER / FORM</div><div class="tile-v">${esc(paper)}</div></div>
-        <div><div class="tile-k">SHEETS / COPIES</div><div class="tile-v">${esc(sheetsTxt)}${j0.copies > 1 ? ` (${j0.copies} copies)` : ''}</div></div>
-        <div><div class="tile-k">SETTINGS</div><div class="tile-v">${esc(settings)}</div></div>
-        <div><div class="tile-k">ELAPSED / ETA</div><div class="tile-v">${esc(elapsedTxt)}</div></div>
-        <div><div class="tile-k">USER / TIME</div><div class="tile-v">${esc(userTxt)}</div></div>
-        <div><div class="tile-k">QUEUE / HW</div><div class="tile-v">${esc(qTxt)}</div></div>
+        <div><div class="tile-k">${fr ? 'FORMAT / PAPIER' : 'PAPER / FORM'}</div><div class="tile-v">${esc(paper)}</div></div>
+        <div><div class="tile-k">${fr ? 'FEUILLES / COPIES' : 'SHEETS / COPIES'}</div><div class="tile-v">${esc(sheetsTxt)}${j0.copies > 1 ? ` (${j0.copies} copies)` : ''}</div></div>
+        <div><div class="tile-k">${fr ? 'PARAMÈTRES' : 'SETTINGS'}</div><div class="tile-v">${esc(settings)}</div></div>
+        <div><div class="tile-k">${fr ? 'DURÉE / RESTANT' : 'ELAPSED / ETA'}</div><div class="tile-v">${esc(elapsedTxt)}</div></div>
+        <div><div class="tile-k">${fr ? 'UTILISATEUR' : 'USER / TIME'}</div><div class="tile-v">${esc(userTxt)}</div></div>
+        <div><div class="tile-k">${fr ? 'FILE / TRACEUR' : 'QUEUE / HW'}</div><div class="tile-v">${esc(qTxt)}</div></div>
       </div></div>
       ${extraHtml}`;
   }
@@ -425,14 +443,14 @@ function render(s) {
     return `<div class="ink-row">
       <div class="ink-top">
         <span><span class="swatch" style="background:${c.hex_color};border:1px solid #64748B"></span>${esc(c.name)} (${esc(c.color_code)})${c.part_number ? ` · ${esc(c.part_number)}` : ''}</span>
-        <span style="color:${pctCol};font-weight:800">${c.level_percent != null ? pct + '%' : 'N/A'}</span>
+        <span style="color:${pctCol};font-weight:800">${c.level_percent != null ? pct + '%' : 'N/D'}</span>
       </div>
       <div class="bar-track" style="margin:5px 0 2px"><div class="bar-fill" style="width:${pct}%;background:${barCol}"></div></div>
     </div>`;
-  }).join('') : '<div class="h-sub">No ink data available</div>';
+  }).join('') : `<div class="h-sub">${fr ? 'Aucune donnée encre' : 'No ink data'}</div>`;
 
   document.getElementById('printhead-lbl').textContent = s.printhead && s.printhead.product_number
-    ? `Printhead: ${s.printhead.product_number} · State: ${s.printhead.state.toUpperCase()}`
+    ? `${fr ? "Tête d'impression" : 'Printhead'} : ${s.printhead.product_number} · ${fr ? 'État' : 'State'} : ${s.printhead.state.toUpperCase()}`
     : '';
 
   // Media
@@ -441,41 +459,41 @@ function render(s) {
   const rp = document.getElementById('roll-pill');
   if (roll) {
     rp.className = 'pill ' + (roll.is_loaded ? 'p-ok' : 'p-err');
-    rp.textContent = roll.is_loaded ? 'Roll Loaded' : 'ROLL EMPTY';
+    rp.textContent = roll.is_loaded ? (fr ? 'Rouleau chargé' : 'Roll Loaded') : (fr ? 'ROULEAU VIDE' : 'ROLL EMPTY');
   } else {
-    rp.className = 'pill p-neutral'; rp.textContent = 'Unknown';
+    rp.className = 'pill p-neutral'; rp.textContent = '—';
   }
   document.getElementById('media-body').innerHTML = media.length ? media.map(m => {
-    const dims = m.width_mm ? `${m.width_mm} mm${m.width_inches ? ` (${m.width_inches} in)` : ''}` : '';
-    const sub = [m.media_type, dims, `state: ${m.tray_state}`].filter(Boolean).join(' · ');
+    const dims = m.width_mm ? `${m.width_mm} mm${m.width_inches ? ` (${m.width_inches} ${fr ? 'po' : 'in'})` : ''}` : '';
+    const sub = [m.media_type, dims, `${fr ? 'état' : 'state'} : ${m.tray_state}`].filter(Boolean).join(' · ');
     const pillCls = m.is_loaded ? 'p-ok' : (m.is_roll ? 'p-err' : 'p-neutral');
-    const pillTxt = m.is_loaded ? 'Ready' : (m.is_roll ? 'EMPTY' : 'Empty');
+    const pillTxt = m.is_loaded ? (fr ? 'Prêt' : 'Ready') : (m.is_roll ? (fr ? 'VIDE' : 'EMPTY') : (fr ? 'Vide' : 'Empty'));
     return `<div class="media-row"><div><div style="font-weight:700;font-size:13px">${esc(m.display_name)}</div><div class="hist-meta">${esc(sub)}</div></div><span class="pill ${pillCls}">${pillTxt}</span></div>`;
-  }).join('') : '<div class="h-sub">No media info available</div>';
+  }).join('') : `<div class="h-sub">${fr ? 'Aucune info papier' : 'No media info'}</div>`;
 
   renderHistory(s);
 
-  // Footer sources
   document.getElementById('footer-sources').innerHTML = (s.sources || []).map(x =>
     `<span style="margin-right:10px"><span style="color:${x.ok ? 'var(--ok)' : 'var(--err)'}">●</span> ${esc(x.name)}${x.ok && x.latency_ms != null ? ` (${x.latency_ms}ms)` : ''}</span>`
   ).join('');
 }
 
 function renderHistory(s) {
+  const fr = s.lang !== 'en';
   const q = (document.getElementById('hist-search').value || '').trim().toLowerCase();
-  const list = (s.job_history || []).filter(r => !q || `${r.filename} ${r.status} ${r.user_name} ${r.paper_form}`.toLowerCase().includes(q));
-  document.getElementById('hist-count').textContent = `${list.length} jobs`;
+  const list = (s.job_history || []).filter(r => !q || `${r.filename} ${r.status_label || r.status} ${r.user_name} ${r.paper_form}`.toLowerCase().includes(q));
+  document.getElementById('hist-count').textContent = `${list.length} ${fr ? 'tâches' : 'jobs'}`;
   document.getElementById('hist-body').innerHTML = list.slice(0, 35).map(r => {
     const bits = [
       r.finished_at || r.submitted_at,
       r.duration && r.duration !== '—' ? r.duration : '',
-      r.pages_printed ? `${r.pages_printed} sh` : '',
+      r.pages_printed ? `${r.pages_printed} ${fr ? 'f.' : 'sh'}` : '',
       r.paper_form || r.media_source,
       r.ink_used_ml != null ? `${r.ink_used_ml.toFixed(2)} mL` : '',
       r.data_source
     ].filter(Boolean).join(' · ');
-    return `<div class="hist-item"><div><div class="hist-fn">${esc(r.filename)}</div><div class="hist-meta">${esc(bits)}</div></div><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span></div>`;
-  }).join('') || '<div class="h-sub">No matching jobs</div>';
+    return `<div class="hist-item"><div><div class="hist-fn">${esc(r.filename)}</div><div class="hist-meta">${esc(bits)}</div></div><span class="pill ${statusClass(r.status)}">${esc(r.status_label || r.status)}</span></div>`;
+  }).join('') || `<div class="h-sub">${fr ? 'Aucune tâche correspondante' : 'No matching jobs'}</div>`;
 }
 
 async function fetchInitial() {
@@ -504,7 +522,7 @@ setInterval(fetchInitial, 15000);
 class MobileWebServer:
     """Embedded read-only LAN HTTP + SSE server for mobile browsers & PhoneBox Web Widget."""
 
-    def __init__(self, port: int = 8780, printer_ip: str = "192.168.1.58"):
+    def __init__(self, port: int = 8780, printer_ip: str = ""):
         self.port = port
         self.printer_ip = printer_ip
         self._server: Optional[ThreadingHTTPServer] = None

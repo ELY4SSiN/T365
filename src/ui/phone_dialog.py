@@ -1,4 +1,4 @@
-"""Phone & PhoneBox Companion dialog with scannable QR code and widget key guide."""
+"""Phone & PhoneBox Companion dialog with scannable QR code and full French/English i18n."""
 
 from __future__ import annotations
 
@@ -28,8 +28,22 @@ from PySide6.QtWidgets import (
 )
 
 from src.config import AppSettings
+from src.i18n import get_language, tr
 from src.mobile.phonebox_client import PHONEBOX_KEYS_DOC, PhoneBoxBridge
 from src.mobile.web_server import MobileWebServer
+
+PHONEBOX_KEYS_DOC_FR: list[tuple[str, str, str]] = [
+    ("t630_status", "Valeur", "État du traceur (Prêt / Impression / Avertissement / Erreur / Hors ligne)"),
+    ("t630_job", "Valeur + Barre", "Fichier en cours, barre de progression par feuille et temps restant"),
+    ("t630_queue", "Liste", "Toutes les tâches actives et en attente avec leur statut"),
+    ("t630_roll", "Valeur", "État du rouleau 36 pouces, largeur et type de papier"),
+    ("t630_inks", "Liste", "Les 4 cartouches CMJN (précision SNMP à 1 %)"),
+    ("t630_ink_c", "Jauge", "Niveau d'encre Cyan (%)"),
+    ("t630_ink_m", "Jauge", "Niveau d'encre Magenta (%)"),
+    ("t630_ink_y", "Jauge", "Niveau d'encre Jaune (%)"),
+    ("t630_ink_k", "Jauge", "Niveau d'encre Noir (%)"),
+    ("t630_counts", "Liste", "En attente, Terminées, Échecs/Annulées et Impressions totales"),
+]
 
 
 def render_qr_pixmap(url: str, size: int = 210) -> Optional[QPixmap]:
@@ -83,8 +97,8 @@ class PhoneCompanionDialog(QDialog):
         parent: Optional[QWidget] = None,
     ):
         super().__init__(parent)
-        self.setWindowTitle("Phone Dashboard & PhoneBox Integration")
-        self.setMinimumSize(620, 540)
+        self.setWindowTitle(tr("phone_title"))
+        self.setMinimumSize(640, 560)
         self._settings = settings
         self._web_server = web_server
         self._phonebox = phonebox
@@ -95,13 +109,15 @@ class PhoneCompanionDialog(QDialog):
         root.setSpacing(12)
 
         tabs = QTabWidget()
-        tabs.addTab(self._build_mobile_web_tab(), "Phone Web Dashboard (QR)")
-        tabs.addTab(self._build_phonebox_tab(), "PhoneBox Integration (ersinkoc/phonebox)")
+        tabs.addTab(self._build_mobile_web_tab(), tr("tab_phone_qr"))
+        tabs.addTab(self._build_phonebox_tab(), tr("tab_phonebox"))
         root.addWidget(tabs)
 
         btns = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Close
         )
+        btns.button(QDialogButtonBox.StandardButton.Save).setText(tr("btn_save"))
+        btns.button(QDialogButtonBox.StandardButton.Close).setText(tr("btn_close"))
         btns.accepted.connect(self._save_and_close)
         btns.rejected.connect(self.reject)
         root.addWidget(btns)
@@ -113,11 +129,11 @@ class PhoneCompanionDialog(QDialog):
         layout.setSpacing(12)
 
         top = QHBoxLayout()
-        self.mobile_chk = QCheckBox("Enable built-in Mobile Web Dashboard on local Wi-Fi")
+        self.mobile_chk = QCheckBox(tr("chk_mobile_srv"))
         self.mobile_chk.setChecked(self._settings.mobile_server_enabled)
         top.addWidget(self.mobile_chk, 1)
 
-        top.addWidget(QLabel("Port:"))
+        top.addWidget(QLabel(tr("lbl_port")))
         self.port_spin = QSpinBox()
         self.port_spin.setRange(1024, 65535)
         self.port_spin.setValue(self._settings.mobile_server_port)
@@ -141,44 +157,41 @@ class PhoneCompanionDialog(QDialog):
         if pix is not None:
             qr_lbl.setPixmap(pix)
         else:
-            qr_lbl.setText("QR unavailable")
+            qr_lbl.setText(tr("qr_unavailable"))
         cl.addWidget(qr_lbl)
 
         info_col = QVBoxLayout()
         info_col.setSpacing(8)
         status_txt = (
-            f"<b>Status:</b> Running on port {self._web_server.port}"
+            tr("srv_running", port=self._web_server.port)
             if self._web_server.is_running
-            else f"<b>Status:</b> Stopped ({self._web_server.last_error or 'disabled'})"
+            else tr("srv_stopped", reason=self._web_server.last_error or tr("disabled"))
         )
-        status_lbl = QLabel(status_txt)
-        info_col.addWidget(status_lbl)
+        info_col.addWidget(QLabel(status_txt))
 
-        url_lbl = QLabel(f"<b>Phone URL (iPhone &amp; Android):</b><br><code>{url}</code>")
+        url_lbl = QLabel(tr("lbl_phone_url", url=url))
         url_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         url_lbl.setWordWrap(True)
         info_col.addWidget(url_lbl)
 
         btn_row = QHBoxLayout()
-        copy_btn = QPushButton("Copy URL")
+        copy_btn = QPushButton(tr("btn_copy_url"))
         copy_btn.clicked.connect(lambda: QApplication.clipboard().setText(url))
         btn_row.addWidget(copy_btn)
 
-        open_btn = QPushButton("Open Preview")
+        open_btn = QPushButton(tr("btn_open_preview"))
         open_btn.setObjectName("PrimaryButton")
         open_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(url)))
         btn_row.addWidget(open_btn)
         btn_row.addStretch(1)
         info_col.addLayout(btn_row)
 
-        embed_lbl = QLabel(
-            f"<b>PhoneBox Web Widget URL (compact mode):</b><br><code>{embed_url}</code>"
-        )
+        embed_lbl = QLabel(tr("lbl_embed_url", url=embed_url))
         embed_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         embed_lbl.setWordWrap(True)
         info_col.addWidget(embed_lbl)
 
-        copy_embed_btn = QPushButton("Copy PhoneBox Embed URL")
+        copy_embed_btn = QPushButton(tr("btn_copy_embed"))
         copy_embed_btn.clicked.connect(lambda: QApplication.clipboard().setText(embed_url))
         info_col.addWidget(copy_embed_btn, alignment=Qt.AlignmentFlag.AlignLeft)
 
@@ -186,13 +199,7 @@ class PhoneCompanionDialog(QDialog):
         cl.addLayout(info_col, 1)
         layout.addWidget(card)
 
-        tip = QLabel(
-            "<b>How to use on your phone:</b> Make sure your phone is on the same Wi-Fi network "
-            "as this PC, then scan the QR code with your phone camera. On iPhone Safari or Android "
-            "Chrome, tap <i>Add to Home Screen</i> for a full-screen app experience, and tap the "
-            "<b>Alerts</b> button in the mobile header to enable sound &amp; vibration chimes. "
-            "If Windows Defender Firewall prompts on first LAN connection, allow Private networks."
-        )
+        tip = QLabel(tr("phone_tip"))
         tip.setObjectName("Muted")
         tip.setWordWrap(True)
         layout.addWidget(tip)
@@ -205,9 +212,7 @@ class PhoneCompanionDialog(QDialog):
         layout.setContentsMargins(14, 14, 14, 14)
         layout.setSpacing(10)
 
-        self.pb_chk = QCheckBox(
-            "Push live T630 stats &amp; job/error notifications to local PhoneBox agent"
-        )
+        self.pb_chk = QCheckBox(tr("chk_pb_enable"))
         self.pb_chk.setChecked(self._settings.phonebox_enabled)
         layout.addWidget(self.pb_chk)
 
@@ -215,20 +220,20 @@ class PhoneCompanionDialog(QDialog):
         form.setSpacing(8)
         self.pb_url_edit = QLineEdit(self._settings.phonebox_url)
         self.pb_url_edit.setPlaceholderText("http://127.0.0.1:8765")
-        form.addRow("PhoneBox Agent URL:", self.pb_url_edit)
+        form.addRow(tr("lbl_pb_url"), self.pb_url_edit)
 
         self.pb_page_edit = QLineEdit(self._settings.phonebox_notify_page)
-        self.pb_page_edit.setPlaceholderText("(Optional) Page ID to switch to on alerts, e.g. printer")
-        form.addRow("Auto-Switch Page ID:", self.pb_page_edit)
+        self.pb_page_edit.setPlaceholderText(tr("ph_pb_page"))
+        form.addRow(tr("lbl_pb_page"), self.pb_page_edit)
 
         self.pb_token_edit = QLineEdit(self._settings.phonebox_webhook_token)
         self.pb_token_edit.setEchoMode(QLineEdit.EchoMode.Password)
-        self.pb_token_edit.setPlaceholderText("(Not needed for 127.0.0.1 — only for remote PC)")
-        form.addRow("Webhook Token:", self.pb_token_edit)
+        self.pb_token_edit.setPlaceholderText(tr("ph_pb_token"))
+        form.addRow(tr("lbl_pb_token"), self.pb_token_edit)
         layout.addLayout(form)
 
         test_row = QHBoxLayout()
-        test_btn = QPushButton("Test PhoneBox Connection & Notify")
+        test_btn = QPushButton(tr("btn_pb_test"))
         test_btn.setObjectName("PrimaryButton")
         test_btn.clicked.connect(self._test_phonebox)
         test_row.addWidget(test_btn)
@@ -238,28 +243,24 @@ class PhoneCompanionDialog(QDialog):
         test_row.addWidget(self.pb_status_lbl, 1)
         layout.addLayout(test_row)
 
-        keys_title = QLabel("<b>PhoneBox 'Pushed value' Widget Keys Published Automatically:</b>")
-        layout.addWidget(keys_title)
+        layout.addWidget(QLabel(tr("lbl_pb_keys")))
 
-        table = QTableWidget(len(PHONEBOX_KEYS_DOC), 3)
-        table.setHorizontalHeaderLabels(["Widget Key", "Style", "Live Data"])
+        keys_doc = PHONEBOX_KEYS_DOC_FR if get_language() == "fr" else PHONEBOX_KEYS_DOC
+        table = QTableWidget(len(keys_doc), 3)
+        table.setHorizontalHeaderLabels([tr("col_pb_key"), tr("col_pb_style"), tr("col_pb_data")])
         table.verticalHeader().setVisible(False)
         table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         hdr = table.horizontalHeader()
         hdr.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
         hdr.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
         hdr.setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        for row_idx, (k, style, desc) in enumerate(PHONEBOX_KEYS_DOC):
+        for row_idx, (k, style, desc) in enumerate(keys_doc):
             table.setItem(row_idx, 0, QTableWidgetItem(k))
             table.setItem(row_idx, 1, QTableWidgetItem(style))
             table.setItem(row_idx, 2, QTableWidgetItem(desc))
         layout.addWidget(table, 1)
 
-        note = QLabel(
-            "Tip: In PhoneBox's visual editor, you can either add <b>Pushed value</b> widgets using the "
-            "keys above OR add a single <b>Custom HTML / Web page</b> widget pointing to "
-            f"<code>{self._web_server.get_embed_url()}</code>."
-        )
+        note = QLabel(tr("pb_tip", url=self._web_server.get_embed_url()))
         note.setObjectName("Muted")
         note.setWordWrap(True)
         layout.addWidget(note)
@@ -278,8 +279,8 @@ class PhoneCompanionDialog(QDialog):
         if not ok:
             QMessageBox.information(
                 self,
-                "PhoneBox Connection Test",
-                f"{msg}\n\nMake sure the PhoneBox desktop agent is installed and running on your PC.",
+                tr("pb_test_title"),
+                tr("pb_test_hint", msg=msg),
             )
 
     def _save_and_close(self) -> None:

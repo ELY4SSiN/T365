@@ -1,9 +1,8 @@
-"""Main desktop dashboard window for HP DesignJet T630 Monitor."""
+"""Main desktop dashboard window for HP DesignJet T630 Monitor (French & English i18n)."""
 
 from __future__ import annotations
 
 import logging
-import os
 from datetime import datetime
 from typing import Optional
 
@@ -25,7 +24,6 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QPushButton,
     QScrollArea,
-    QSizePolicy,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -34,6 +32,15 @@ from PySide6.QtWidgets import (
 
 from src.alerts.notifier import AlertEvent, AlertManager, play_alert_sound
 from src.config import AppSettings, get_logs_dir, save_settings
+from src.i18n import (
+    set_language,
+    tr,
+    tr_job_status,
+    tr_media_type,
+    tr_setting_token,
+    tr_source,
+    tr_state,
+)
 from src.mobile.phonebox_client import PhoneBoxBridge
 from src.mobile.web_server import MobileWebServer
 from src.models import AlertSeverity, JobRecord, JobStatus, PrinterSnapshot, PrinterState
@@ -67,6 +74,7 @@ class MainWindow(QMainWindow):
 
     def __init__(self, settings: AppSettings):
         super().__init__()
+        set_language(settings.language)
         self.settings = settings
         self.palette_tokens: ThemePalette = get_palette(settings.theme)
         self.trust_store = LocalCertTrustStore()
@@ -87,16 +95,17 @@ class MainWindow(QMainWindow):
         )
         if settings.mobile_server_enabled:
             self.mobile_server.start(settings.mobile_server_port)
+
         self._last_snapshot: Optional[PrinterSnapshot] = None
         self._displayed_records: list[JobRecord] = []
         self._last_success_time: Optional[datetime] = None
         self._force_quit = False
         self._minimized_notice_shown = False
 
-        self.setWindowTitle("HP DesignJet T630 — Desktop Monitor")
+        self.setWindowTitle(tr("app_window_title"))
         self.setWindowIcon(create_plotter_icon(PrinterState.OFFLINE, 64))
-        self.resize(1180, 820)
-        self.setMinimumSize(900, 640)
+        self.resize(1220, 860)
+        self.setMinimumSize(920, 640)
 
         self._build_ui()
         self._apply_theme(settings.theme)
@@ -118,7 +127,7 @@ class MainWindow(QMainWindow):
         header_frame.setObjectName("HeaderBar")
         hl = QHBoxLayout(header_frame)
         hl.setContentsMargins(18, 12, 18, 12)
-        hl.setSpacing(12)
+        hl.setSpacing(10)
 
         title_col = QVBoxLayout()
         title_col.setSpacing(2)
@@ -126,44 +135,47 @@ class MainWindow(QMainWindow):
         self.title_lbl.setObjectName("PageTitle")
         title_col.addWidget(self.title_lbl)
 
-        self.subtitle_lbl = QLabel(f"IP: {self.settings.printer_ip}  ·  Connecting...")
+        sub_init = f"IP : {self.settings.printer_ip}  ·  {tr('connecting')}" if self.settings.printer_ip else tr("btn_scanning")
+        self.subtitle_lbl = QLabel(sub_init)
         self.subtitle_lbl.setObjectName("Subtitle")
         title_col.addWidget(self.subtitle_lbl)
         hl.addLayout(title_col)
 
-        hl.addSpacing(8)
-        self.conn_pill = StatusPill("Connecting...")
+        hl.addSpacing(6)
+        self.conn_pill = StatusPill(tr("connecting"))
         hl.addWidget(self.conn_pill)
 
-        self.state_pill = StatusPill("Starting")
+        self.state_pill = StatusPill(tr("starting"))
         hl.addWidget(self.state_pill)
 
         hl.addStretch(1)
 
-        self.updated_lbl = QLabel("Last update: —")
+        self.updated_lbl = QLabel(tr("last_update_none"))
         self.updated_lbl.setObjectName("Muted")
         hl.addWidget(self.updated_lbl)
 
-        self.refresh_btn = QPushButton("Refresh Now")
+        self.refresh_btn = QPushButton(tr("btn_refresh"))
         self.refresh_btn.setObjectName("PrimaryButton")
         self.refresh_btn.clicked.connect(self.trigger_manual_refresh)
         hl.addWidget(self.refresh_btn)
 
-        self.theme_btn = QPushButton("Light Mode" if self.settings.theme == "dark" else "Dark Mode")
+        self.theme_btn = QPushButton(
+            tr("btn_light_mode") if self.settings.theme == "dark" else tr("btn_dark_mode")
+        )
         self.theme_btn.clicked.connect(self.toggle_theme)
         hl.addWidget(self.theme_btn)
 
-        self.phone_btn = QPushButton("Phone / QR")
-        self.phone_btn.setToolTip("Open dashboard on your phone (QR code) or link PhoneBox")
+        self.phone_btn = QPushButton(tr("btn_phone"))
+        self.phone_btn.setToolTip(tr("btn_phone_tip"))
         self.phone_btn.clicked.connect(self.open_phone_companion)
         hl.addWidget(self.phone_btn)
 
-        self.ews_btn = QPushButton("Web UI")
-        self.ews_btn.setToolTip("Open HP Embedded Web Server in browser")
+        self.ews_btn = QPushButton(tr("btn_web_ui"))
+        self.ews_btn.setToolTip(tr("btn_web_ui_tip"))
         self.ews_btn.clicked.connect(self.open_printer_web_ui)
         hl.addWidget(self.ews_btn)
 
-        self.settings_btn = QPushButton("Settings")
+        self.settings_btn = QPushButton(tr("btn_settings"))
         self.settings_btn.clicked.connect(self.open_settings)
         hl.addWidget(self.settings_btn)
 
@@ -178,24 +190,21 @@ class MainWindow(QMainWindow):
         body_layout.setContentsMargins(16, 12, 16, 12)
         body_layout.setSpacing(12)
 
-        # Active Alerts Banner
         self.alert_banner = AlertBannerWidget()
         body_layout.addWidget(self.alert_banner)
 
-        # KPI Row
         kpi_grid = QGridLayout()
         kpi_grid.setSpacing(12)
-        self.kpi_waiting = KpiCard("Jobs Waiting", "Windows print queue")
-        self.kpi_completed = KpiCard("Completed Jobs", "Hardware-verified history")
-        self.kpi_failed = KpiCard("Failed / Cancelled", "Hardware & spooler history")
-        self.kpi_impressions = KpiCard("Lifetime Impressions", "SNMP hardware counter")
+        self.kpi_waiting = KpiCard(tr("kpi_waiting_title"), tr("kpi_waiting_sub"))
+        self.kpi_completed = KpiCard(tr("kpi_completed_title"), tr("kpi_completed_sub"))
+        self.kpi_failed = KpiCard(tr("kpi_failed_title"), tr("kpi_failed_sub"))
+        self.kpi_impressions = KpiCard(tr("kpi_impressions_title"), tr("kpi_impressions_sub"))
         kpi_grid.addWidget(self.kpi_waiting, 0, 0)
         kpi_grid.addWidget(self.kpi_completed, 0, 1)
         kpi_grid.addWidget(self.kpi_failed, 0, 2)
         kpi_grid.addWidget(self.kpi_impressions, 0, 3)
         body_layout.addLayout(kpi_grid)
 
-        # Middle Two-Column Section: Left (Active Job + Media Roll), Right (CMYK Inks)
         mid_grid = QGridLayout()
         mid_grid.setSpacing(14)
         mid_grid.setColumnStretch(0, 11)
@@ -225,45 +234,34 @@ class MainWindow(QMainWindow):
         hist_header = QHBoxLayout()
         hist_title_col = QVBoxLayout()
         hist_title_col.setSpacing(2)
-        hist_title = QLabel("JOB QUEUE & VERIFIED PRINT HISTORY")
-        hist_title.setObjectName("SectionTitle")
-        hist_title_col.addWidget(hist_title)
+        self.hist_title_lbl = QLabel(tr("sec_history"))
+        self.hist_title_lbl.setObjectName("SectionTitle")
+        hist_title_col.addWidget(self.hist_title_lbl)
 
-        hist_hint = QLabel(
-            "Correlates Windows Spooler filenames & DevMode settings with HP T630 CDM telemetry · Double-click any row for full job details"
-        )
-        hist_hint.setObjectName("Muted")
-        hist_hint.setWordWrap(True)
-        hist_title_col.addWidget(hist_hint)
+        self.hist_hint_lbl = QLabel(tr("history_hint"))
+        self.hist_hint_lbl.setObjectName("Muted")
+        self.hist_hint_lbl.setWordWrap(True)
+        hist_title_col.addWidget(self.hist_hint_lbl)
         hist_header.addLayout(hist_title_col, 1)
 
         self.filter_combo = QComboBox()
-        self.filter_combo.addItems(["All Statuses", "Active / Waiting", "Printed", "Failed / Cancelled"])
-        self.filter_combo.setMinimumWidth(140)
+        self.filter_combo.addItems(
+            [tr("filter_all"), tr("filter_active"), tr("filter_printed"), tr("filter_failed")]
+        )
+        self.filter_combo.setMinimumWidth(155)
         self.filter_combo.currentIndexChanged.connect(self._refresh_history_table)
         hist_header.addWidget(self.filter_combo)
 
         self.search_edit = QLineEdit()
-        self.search_edit.setPlaceholderText("Filter by filename or user...")
-        self.search_edit.setFixedWidth(200)
+        self.search_edit.setPlaceholderText(tr("search_placeholder"))
+        self.search_edit.setFixedWidth(210)
         self.search_edit.textChanged.connect(self._refresh_history_table)
         hist_header.addWidget(self.search_edit)
 
         hist_layout.addLayout(hist_header)
 
         self.history_table = QTableWidget(0, 8)
-        self.history_table.setHorizontalHeaderLabels(
-            [
-                "Status",
-                "Filename / Job",
-                "Submitted",
-                "Finished",
-                "Duration",
-                "Sheets",
-                "Paper / Settings / Ink",
-                "Data Source",
-            ]
-        )
+        self._apply_table_headers()
         self.history_table.setAlternatingRowColors(True)
         self.history_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.history_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -288,16 +286,64 @@ class MainWindow(QMainWindow):
         scroll.setWidget(body)
         root.addWidget(scroll, 1)
 
-        # Footer Bar (Data Sources Health + Logs shortcut)
-        footer_row = QHBoxLayout()
-        footer_row.setContentsMargins(0, 0, 0, 0)
-        footer_row.setSpacing(0)
         self.sources_footer = DataSourcesFooter()
-        logs_btn = QPushButton("Logs")
-        logs_btn.setToolTip("Open application log folder")
-        logs_btn.clicked.connect(self.open_logs_folder)
-        self.sources_footer.layout().addWidget(logs_btn)
+        self.logs_btn = QPushButton(tr("btn_logs"))
+        self.logs_btn.setToolTip(tr("btn_logs_tip"))
+        self.logs_btn.clicked.connect(self.open_logs_folder)
+        self.sources_footer.layout().addWidget(self.logs_btn)
         root.addWidget(self.sources_footer)
+
+    def _apply_table_headers(self) -> None:
+        self.history_table.setHorizontalHeaderLabels(
+            [
+                tr("col_status"),
+                tr("col_filename"),
+                tr("col_submitted"),
+                tr("col_finished"),
+                tr("col_duration"),
+                tr("col_sheets"),
+                tr("col_details"),
+                tr("col_source"),
+            ]
+        )
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("app_window_title"))
+        self.refresh_btn.setText(tr("btn_refresh"))
+        self.theme_btn.setText(
+            tr("btn_light_mode") if self.settings.theme == "dark" else tr("btn_dark_mode")
+        )
+        self.phone_btn.setText(tr("btn_phone"))
+        self.phone_btn.setToolTip(tr("btn_phone_tip"))
+        self.ews_btn.setText(tr("btn_web_ui"))
+        self.ews_btn.setToolTip(tr("btn_web_ui_tip"))
+        self.settings_btn.setText(tr("btn_settings"))
+        self.logs_btn.setText(tr("btn_logs"))
+        self.logs_btn.setToolTip(tr("btn_logs_tip"))
+
+        self.kpi_waiting.set_labels(tr("kpi_waiting_title"), tr("kpi_waiting_sub"))
+        self.kpi_completed.set_labels(tr("kpi_completed_title"), tr("kpi_completed_sub"))
+        self.kpi_failed.set_labels(tr("kpi_failed_title"), tr("kpi_failed_sub"))
+        self.kpi_impressions.set_labels(tr("kpi_impressions_title"), tr("kpi_impressions_sub"))
+
+        self.hist_title_lbl.setText(tr("sec_history"))
+        self.hist_hint_lbl.setText(tr("history_hint"))
+        self.search_edit.setPlaceholderText(tr("search_placeholder"))
+        cur_filter = self.filter_combo.currentIndex()
+        self.filter_combo.blockSignals(True)
+        self.filter_combo.clear()
+        self.filter_combo.addItems(
+            [tr("filter_all"), tr("filter_active"), tr("filter_printed"), tr("filter_failed")]
+        )
+        self.filter_combo.setCurrentIndex(max(0, cur_filter))
+        self.filter_combo.blockSignals(False)
+        self._apply_table_headers()
+
+        self.active_job_card.retranslate_ui()
+        if hasattr(self, "tray_ctrl"):
+            self.tray_ctrl.retranslate_ui()
+        if self._last_snapshot is not None:
+            self._render_snapshot(self._last_snapshot)
 
     # ------------------------------------------------------------------
     # Tray & Background Worker Setup
@@ -339,7 +385,9 @@ class MainWindow(QMainWindow):
         app = QApplication.instance()
         if app is not None:
             app.setStyleSheet(build_stylesheet(self.palette_tokens))
-        self.theme_btn.setText("Light Mode" if theme_name == "dark" else "Dark Mode")
+        self.theme_btn.setText(
+            tr("btn_light_mode") if theme_name == "dark" else tr("btn_dark_mode")
+        )
         if self._last_snapshot is not None:
             self._render_snapshot(self._last_snapshot)
 
@@ -352,7 +400,8 @@ class MainWindow(QMainWindow):
         self.request_poll.emit()
 
     def open_printer_web_ui(self) -> None:
-        QDesktopServices.openUrl(QUrl(f"https://{self.settings.printer_ip}/"))
+        if self.settings.printer_ip:
+            QDesktopServices.openUrl(QUrl(f"https://{self.settings.printer_ip}/"))
 
     def open_logs_folder(self) -> None:
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(get_logs_dir())))
@@ -395,23 +444,26 @@ class MainWindow(QMainWindow):
         )
         if dlg.exec() == SettingsDialog.DialogCode.Accepted:
             self.settings = dlg.get_settings()
+            set_language(self.settings.language)
             save_settings(self.settings)
+            self.mobile_server.printer_ip = self.settings.printer_ip
             self.alert_manager.configure(
                 notifications_enabled=self.settings.notifications_enabled,
                 sound_enabled=self.settings.sound_alerts_enabled,
                 notify_job_events=self.settings.notify_job_events,
             )
             self.tray_ctrl.set_muted(not self.settings.notifications_enabled)
+            self.retranslate_ui()
             self.request_settings_update.emit(self.settings)
 
     def _send_test_notification(self) -> None:
         ev = AlertEvent(
-            title="HP DesignJet T630 — Test Alert",
-            message="Desktop notifications and alert sounds are working properly.",
+            title=tr("test_notif_title"),
+            message=tr("test_notif_msg"),
             severity=AlertSeverity.INFO,
             category="test",
         )
-        self.tray_ctrl.show_alert(ev)
+        self._dispatch_notification(ev)
         if self.settings.sound_alerts_enabled:
             play_alert_sound(AlertSeverity.INFO)
 
@@ -441,15 +493,14 @@ class MainWindow(QMainWindow):
                 self._minimized_notice_shown = True
                 self.tray_ctrl.show_alert(
                     AlertEvent(
-                        title="HP DesignJet T630 Monitor",
-                        message="Still monitoring in the system tray. Right-click the tray icon to exit.",
+                        title=tr("tray_minimized_title"),
+                        message=tr("tray_minimized_msg"),
                         severity=AlertSeverity.INFO,
                         category="tray",
                     )
                 )
             return
 
-        # Clean shutdown
         self.mobile_server.stop()
         self.phonebox.close()
         self.request_stop_worker.emit()
@@ -463,11 +514,11 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------------
     def _on_poll_started(self) -> None:
         self.refresh_btn.setEnabled(False)
-        self.refresh_btn.setText("Refreshing...")
+        self.refresh_btn.setText(tr("btn_refreshing"))
 
     def _on_poll_finished(self) -> None:
         self.refresh_btn.setEnabled(True)
-        self.refresh_btn.setText("Refresh Now")
+        self.refresh_btn.setText(tr("btn_refresh"))
 
     def _dispatch_notification(self, event: AlertEvent) -> None:
         self.tray_ctrl.show_alert(event)
@@ -476,6 +527,10 @@ class MainWindow(QMainWindow):
 
     def _on_snapshot_ready(self, snapshot: PrinterSnapshot) -> None:
         self._last_snapshot = snapshot
+        # Sync auto-detected IP changes back into UI settings and mobile server
+        if snapshot.printer_ip and snapshot.printer_ip != self.settings.printer_ip:
+            self.settings.printer_ip = snapshot.printer_ip
+            self.mobile_server.printer_ip = snapshot.printer_ip
         if snapshot.online:
             self._last_success_time = snapshot.timestamp
         self._render_snapshot(snapshot)
@@ -487,27 +542,23 @@ class MainWindow(QMainWindow):
     def _render_snapshot(self, snap: PrinterSnapshot) -> None:
         p = self.palette_tokens
 
-        # Window icon reflects live state
         self.setWindowIcon(create_plotter_icon(snap.state, 64))
 
-        # Header identity
-        self.title_lbl.setText(snap.model_name or "HP DesignJet T630 36-in")
-        sub_parts = [f"IP: {snap.printer_ip}"]
+        self.title_lbl.setText(snap.model_name or "HP DesignJet T630")
+        sub_parts = [f"IP : {snap.printer_ip}" if snap.printer_ip else tr("btn_scanning")]
         if snap.serial_number:
-            sub_parts.append(f"SN: {snap.serial_number}")
+            sub_parts.append(f"N/S : {snap.serial_number}")
         if snap.firmware_version:
-            sub_parts.append(f"FW: {snap.firmware_version}")
+            sub_parts.append(f"FW : {snap.firmware_version}")
         self.subtitle_lbl.setText("  ·  ".join(sub_parts))
         if snap.windows_printer_name:
-            self.subtitle_lbl.setToolTip(f"Windows Printer Queue: {snap.windows_printer_name}")
+            self.subtitle_lbl.setToolTip(tr("win_queue_tip", name=snap.windows_printer_name))
 
-        # Connection pill
         if snap.online:
-            self.conn_pill.set_badge("● ONLINE", p.success, p.success_bg)
+            self.conn_pill.set_badge(tr("online_pill"), p.success, p.success_bg)
         else:
-            self.conn_pill.set_badge("● OFFLINE", p.error, p.error_bg)
+            self.conn_pill.set_badge(tr("offline_pill"), p.error, p.error_bg)
 
-        # Printer status pill
         state_styles = {
             PrinterState.READY: (p.success, p.success_bg),
             PrinterState.PRINTING: (p.info, p.info_bg),
@@ -516,38 +567,34 @@ class MainWindow(QMainWindow):
             PrinterState.OFFLINE: (p.neutral, p.neutral_bg),
         }
         fg, bg = state_styles.get(snap.state, (p.neutral, p.neutral_bg))
-        self.state_pill.set_badge(snap.state.value.upper(), fg, bg)
+        self.state_pill.set_badge(tr_state(snap.state).upper(), fg, bg)
         self.state_pill.setToolTip(snap.state_reason)
 
-        # Last successful update timestamp
         if self._last_success_time:
-            self.updated_lbl.setText(f"Last update: {self._last_success_time.strftime('%H:%M:%S')}")
+            self.updated_lbl.setText(tr("last_update", time=self._last_success_time.strftime("%H:%M:%S")))
         else:
-            self.updated_lbl.setText(f"Last check: {snap.timestamp.strftime('%H:%M:%S')} (no reply)")
+            self.updated_lbl.setText(tr("last_check_no_reply", time=snap.timestamp.strftime("%H:%M:%S")))
 
-        # Alerts banner
         self.alert_banner.update_alerts(snap.alerts, p)
 
-        # KPI cards
         self.kpi_waiting.set_value(
             str(snap.jobs_waiting),
-            "Queued / paused in Windows spooler",
+            tr("kpi_waiting_sub"),
             accent_color=p.warning if snap.jobs_waiting > 0 else None,
         )
         self.kpi_completed.set_value(
             str(snap.jobs_completed),
-            "Printer-confirmed completed jobs",
+            tr("kpi_completed_sub"),
             accent_color=p.success,
         )
         self.kpi_failed.set_value(
             str(snap.jobs_failed_or_cancelled),
-            "Failed or cancelled jobs",
+            tr("kpi_failed_sub"),
             accent_color=p.error if snap.jobs_failed_or_cancelled > 0 else None,
         )
-        imp_str = f"{snap.total_impressions:,}" if snap.total_impressions is not None else "—"
-        self.kpi_impressions.set_value(imp_str, "Hardware prtMarkerLifeCount")
+        imp_str = f"{snap.total_impressions:,}".replace(",", " ") if snap.total_impressions is not None else "—"
+        self.kpi_impressions.set_value(imp_str, tr("kpi_impressions_sub"))
 
-        # Main panels
         self.active_job_card.update_jobs(
             snap.active_jobs if snap.active_jobs else ([snap.active_job] if snap.active_job else []),
             snap.online,
@@ -581,7 +628,7 @@ class MainWindow(QMainWindow):
             if filter_idx == 3 and rec.status not in (JobStatus.FAILED, JobStatus.CANCELLED):
                 continue
             if search_q:
-                haystack = f"{rec.filename} {rec.user_name} {rec.status.value} {rec.data_source}".lower()
+                haystack = f"{rec.filename} {rec.user_name} {tr_job_status(rec.status)} {rec.status.value} {rec.data_source}".lower()
                 if search_q not in haystack:
                     continue
             filtered.append(rec)
@@ -597,8 +644,8 @@ class MainWindow(QMainWindow):
 
     def _show_job_details_dialog(self, rec: JobRecord) -> None:
         dlg = QDialog(self)
-        dlg.setWindowTitle(f"Job Details — {rec.filename}")
-        dlg.setMinimumWidth(500)
+        dlg.setWindowTitle(tr("job_details_title", name=rec.filename))
+        dlg.setMinimumWidth(520)
         layout = QVBoxLayout(dlg)
         layout.setContentsMargins(18, 16, 18, 16)
         layout.setSpacing(12)
@@ -610,23 +657,24 @@ class MainWindow(QMainWindow):
             val_lbl = QLabel(value or "—")
             val_lbl.setWordWrap(True)
             val_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-            form.addRow(f"<b>{label}:</b>", val_lbl)
+            form.addRow(f"<b>{label} :</b>", val_lbl)
 
-        add_row("Filename", rec.filename)
+        add_row(tr("lbl_filename"), rec.filename)
         if rec.full_path and rec.full_path != rec.filename:
-            add_row("Full File Path", rec.full_path)
-        add_row("Status", f"{rec.status.value} ({rec.status_detail})" if rec.status_detail else rec.status.value)
-        add_row("Data Source", rec.data_source)
-        add_row("User", rec.user_name)
-        add_row("Submitted", rec.submitted_at.strftime("%Y-%m-%d %H:%M:%S") if rec.submitted_at else "—")
-        add_row("Started", rec.started_at.strftime("%Y-%m-%d %H:%M:%S") if rec.started_at else "—")
-        add_row("Finished", rec.finished_at.strftime("%Y-%m-%d %H:%M:%S") if rec.finished_at else "—")
-        add_row("Duration", format_duration(rec.duration_seconds))
+            add_row(tr("lbl_full_path"), rec.full_path)
+        st_label = tr_job_status(rec.status)
+        add_row(tr("lbl_status"), f"{st_label} ({rec.status_detail})" if rec.status_detail else st_label)
+        add_row(tr("lbl_source"), tr_source(rec.data_source))
+        add_row(tr("lbl_user"), rec.user_name)
+        add_row(tr("lbl_submitted"), rec.submitted_at.strftime("%Y-%m-%d %H:%M:%S") if rec.submitted_at else "—")
+        add_row(tr("lbl_started"), rec.started_at.strftime("%Y-%m-%d %H:%M:%S") if rec.started_at else "—")
+        add_row(tr("lbl_finished"), rec.finished_at.strftime("%Y-%m-%d %H:%M:%S") if rec.finished_at else "—")
+        add_row(tr("lbl_duration"), format_duration(rec.duration_seconds))
 
         sheets_txt = f"{rec.pages_printed} / {rec.total_pages}" if rec.total_pages else (str(rec.pages_printed) if rec.pages_printed else "—")
         if rec.copies > 1:
-            sheets_txt += f" ({rec.copies} copies)"
-        add_row("Sheets / Copies", sheets_txt)
+            sheets_txt += f" ({tr('copies_n', n=rec.copies)})"
+        add_row(tr("lbl_sheets_copies"), sheets_txt)
 
         paper_parts = []
         if rec.paper_form:
@@ -634,30 +682,39 @@ class MainWindow(QMainWindow):
         if rec.paper_width_mm and rec.paper_length_mm:
             paper_parts.append(f"{rec.paper_width_mm:g} × {rec.paper_length_mm:g} mm")
         if paper_parts:
-            add_row("Paper Form / Size", " · ".join(paper_parts))
+            add_row(tr("lbl_paper_form"), " · ".join(paper_parts))
 
-        cfg_parts = [x for x in (rec.color_mode, rec.resolution, rec.orientation) if x]
+        cfg_parts = [tr_setting_token(x) for x in (rec.color_mode, rec.resolution, rec.orientation) if x]
         if cfg_parts:
-            add_row("Driver Settings", " · ".join(cfg_parts))
+            add_row(tr("lbl_driver_cfg"), " · ".join(cfg_parts))
 
-        media_parts = [x for x in (rec.media_source, rec.media_type, rec.print_quality) if x]
+        media_parts = [
+            x
+            for x in (
+                rec.media_source,
+                tr_media_type(rec.media_type) if rec.media_type else "",
+                tr_setting_token(rec.print_quality) if rec.print_quality else "",
+            )
+            if x
+        ]
         if media_parts:
-            add_row("Media & Quality", " · ".join(media_parts))
+            add_row(tr("lbl_media_quality"), " · ".join(media_parts))
 
         if rec.ink_used_ml is not None:
-            add_row("Ink Consumed", f"{rec.ink_used_ml:.2f} mL (hardware telemetry)")
+            add_row(tr("lbl_ink_used"), tr("hw_telemetry_note", ml=rec.ink_used_ml))
 
         id_parts = []
         if rec.spooler_job_id is not None:
-            id_parts.append(f"Spooler Job #{rec.spooler_job_id}")
+            id_parts.append(f"Spouleur #{rec.spooler_job_id}")
         if rec.cdm_sequence is not None:
-            id_parts.append(f"Printer CDM Seq #{rec.cdm_sequence}")
+            id_parts.append(f"Traceur CDM #{rec.cdm_sequence}")
         if id_parts:
-            add_row("Identifiers", " · ".join(id_parts))
+            add_row(tr("lbl_identifiers"), " · ".join(id_parts))
 
         layout.addLayout(form)
 
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setText(tr("btn_close"))
         buttons.rejected.connect(dlg.reject)
         buttons.accepted.connect(dlg.accept)
         layout.addWidget(buttons)
@@ -674,27 +731,30 @@ class MainWindow(QMainWindow):
             JobStatus.CANCELLED: p.warning,
             JobStatus.UNCONFIRMED: p.text_muted,
         }
-        st_item = QTableWidgetItem(rec.status.value)
+        st_text = tr_job_status(rec.status)
+        st_item = QTableWidgetItem(st_text)
         st_item.setForeground(QColor(status_colors.get(rec.status, p.text_primary)))
         bold_font = QFont()
         bold_font.setBold(True)
         st_item.setFont(bold_font)
-        st_item.setToolTip(rec.status_detail or rec.status.value)
+        st_item.setToolTip(rec.status_detail or st_text)
 
         fname_item = QTableWidgetItem(rec.filename)
         tip_lines = [rec.full_path or rec.filename]
         if rec.user_name:
-            tip_lines.append(f"User: {rec.user_name}")
+            tip_lines.append(f"{tr('lbl_user')} : {rec.user_name}")
         if rec.paper_form:
             dims = f" ({rec.paper_width_mm:g}×{rec.paper_length_mm:g} mm)" if rec.paper_width_mm and rec.paper_length_mm else ""
-            tip_lines.append(f"Paper: {rec.paper_form}{dims}")
+            tip_lines.append(f"{tr('lbl_paper_form')} : {rec.paper_form}{dims}")
         if rec.color_mode or rec.resolution:
-            tip_lines.append(f"Settings: {' · '.join(x for x in (rec.color_mode, rec.resolution, rec.orientation) if x)}")
+            tip_lines.append(
+                f"{tr('lbl_driver_cfg')} : {' · '.join(tr_setting_token(x) for x in (rec.color_mode, rec.resolution, rec.orientation) if x)}"
+            )
         if rec.ink_used_ml is not None:
-            tip_lines.append(f"Ink used: {rec.ink_used_ml:.2f} mL")
+            tip_lines.append(f"{tr('lbl_ink_used')} : {rec.ink_used_ml:.2f} mL")
         if rec.status_detail:
-            tip_lines.append(f"Detail: {rec.status_detail}")
-        tip_lines.append("(Double-click row for full details)")
+            tip_lines.append(rec.status_detail)
+        tip_lines.append(tr("dbl_click_tip"))
         fname_item.setToolTip("\n".join(tip_lines))
 
         sub_str = rec.submitted_at.strftime("%Y-%m-%d %H:%M:%S") if rec.submitted_at else "—"
@@ -716,14 +776,14 @@ class MainWindow(QMainWindow):
         elif rec.media_source:
             detail_parts.append(rec.media_source)
         if rec.color_mode and rec.resolution:
-            detail_parts.append(f"{rec.color_mode} {rec.resolution}")
+            detail_parts.append(f"{tr_setting_token(rec.color_mode)} {rec.resolution}")
         elif rec.print_quality:
-            detail_parts.append(rec.print_quality)
+            detail_parts.append(tr_setting_token(rec.print_quality))
         if rec.ink_used_ml is not None:
             detail_parts.append(f"{rec.ink_used_ml:.2f} mL")
         media_str = " · ".join(detail_parts) if detail_parts else "—"
 
-        src_item = QTableWidgetItem(rec.data_source or "—")
+        src_item = QTableWidgetItem(tr_source(rec.data_source) if rec.data_source else "—")
         src_item.setForeground(QColor(p.text_muted))
         src_item.setToolTip(rec.status_detail or rec.data_source)
 

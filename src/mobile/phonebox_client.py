@@ -51,6 +51,7 @@ class PhoneBoxBridge:
         self._queue: queue.Queue[tuple[str, dict[str, Any]]] = queue.Queue(maxsize=64)
         self._stop_event = threading.Event()
         self._session = requests.Session()
+        self._session.trust_env = False
         self._thread = threading.Thread(
             target=self._run_loop, name="PhoneBoxBridge", daemon=True
         )

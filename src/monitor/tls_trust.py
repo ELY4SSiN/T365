@@ -204,6 +204,8 @@ class LocalCertTrustStore:
     ) -> tuple[requests.Session, Optional[PinnedCertificateInfo]]:
         """Create a requests.Session configured for strict per-host certificate pinning."""
         session = requests.Session()
+        # Local LAN printer connections must never route through an HTTP/system proxy
+        session.trust_env = False
         session.headers.update({"User-Agent": "HPDesignJetT630Monitor/1.0"})
         if not allow_self_signed_pin:
             # Use default system CA verification without local exception

@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QApplication
 
 from src import __app_name__, __version__
 from src.config import load_settings
+from src.i18n import set_language
 from src.logging_setup import configure_logging
 from src.ui.main_window import MainWindow
 
@@ -75,6 +76,7 @@ def main() -> int:
         return 0
 
     settings = load_settings()
+    set_language(settings.language)
     window = MainWindow(settings)
 
     # Single-instance IPC server so double-clicking shortcut restores the tray window

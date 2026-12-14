@@ -195,8 +195,8 @@ class PrinterSnapshot:
     online: bool
     state: PrinterState
     state_reason: str = ""
-    printer_ip: str = "192.168.1.58"
-    model_name: str = "HP DesignJet T630 36-in"
+    printer_ip: str = ""
+    model_name: str = "HP DesignJet T630"
     serial_number: str = ""
     product_number: str = ""
     firmware_version: str = ""

@@ -124,28 +124,37 @@ def list_windows_printers() -> list[str]:
         return []
 
 
-def auto_detect_t630_printer(target_ip: str = "") -> str:
-    """Find the installed Windows printer queue for the HP DesignJet T630."""
+def auto_detect_t630_printer(target_ip: str = "", target_hostname: str = "") -> str:
+    """Find the installed local Windows printer queue for the user's HP DesignJet T630."""
     if win32print is None:
         return ""
     try:
         flags = win32print.PRINTER_ENUM_LOCAL | win32print.PRINTER_ENUM_CONNECTIONS
         printers = win32print.EnumPrinters(flags, None, 2)
-        # Priority 1: Explicit T630 match
+        # Priority 1: Explicit T630 match (24-in or 36-in, any Windows printer name/driver)
         for p in printers:
             name = p.get("pPrinterName", "")
             driver = p.get("pDriverName", "")
             if "T630" in name.upper() or "T630" in driver.upper():
                 return name
-        # Priority 2: Port matches printer IP
+        # Priority 2: Matches discovered printer hostname (e.g. HPFF0A81)
+        if target_hostname:
+            th = target_hostname.upper()
+            for p in printers:
+                name = str(p.get("pPrinterName", ""))
+                port = str(p.get("pPortName", ""))
+                if th in name.upper() or th in port.upper():
+                    return name
+        # Priority 3: Standard TCP/IP port matches printer IP
         if target_ip:
             for p in printers:
                 if target_ip in str(p.get("pPortName", "")):
                     return p.get("pPrinterName", "")
-        # Priority 3: Any HP DesignJet
+        # Priority 4: Any HP DesignJet (name or driver)
         for p in printers:
             name = p.get("pPrinterName", "")
-            if "DESIGNJET" in name.upper():
+            driver = p.get("pDriverName", "")
+            if "DESIGNJET" in name.upper() or "DESIGNJET" in driver.upper():
                 return name
     except Exception as exc:
         logger.warning("Auto-detect Windows printer failed: %s", exc)
@@ -319,14 +328,17 @@ def _convert_pywintypes_dt(dt_val) -> Optional[datetime]:
 class WindowsSpoolerClient:
     """Read-only Windows print spooler observer."""
 
-    def __init__(self, printer_name: str = "", target_ip: str = ""):
+    def __init__(self, printer_name: str = "", target_ip: str = "", target_hostname: str = ""):
         self.configured_name = printer_name
         self.target_ip = target_ip
+        self.target_hostname = target_hostname
         self._resolved_name = printer_name
 
-    def reconfigure(self, printer_name: str, target_ip: str) -> None:
+    def reconfigure(self, printer_name: str, target_ip: str, target_hostname: str = "") -> None:
         self.configured_name = printer_name
         self.target_ip = target_ip
+        if target_hostname:
+            self.target_hostname = target_hostname
         self._resolved_name = printer_name
 
     def resolve_printer_name(self) -> str:
@@ -334,7 +346,7 @@ class WindowsSpoolerClient:
             self._resolved_name = self.configured_name
             return self._resolved_name
         if not self._resolved_name:
-            self._resolved_name = auto_detect_t630_printer(self.target_ip)
+            self._resolved_name = auto_detect_t630_printer(self.target_ip, self.target_hostname)
         return self._resolved_name
 
     def poll(self) -> SpoolerPollResult:

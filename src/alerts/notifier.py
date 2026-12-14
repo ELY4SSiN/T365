@@ -12,6 +12,7 @@ import threading
 from dataclasses import dataclass
 from typing import Callable
 
+from src.i18n import tr, tr_state
 from src.models import AlertSeverity, PrinterAlert, PrinterSnapshot
 
 logger = logging.getLogger(__name__)
@@ -91,8 +92,8 @@ class AlertManager:
         # Recovery notification if printer came back online after an outage
         if self._initialized and self._was_offline and snapshot.online:
             ev = AlertEvent(
-                title="HP DesignJet T630 Online",
-                message=f"Printer ({snapshot.printer_ip}) is back online — status: {snapshot.state.value}.",
+                title=tr("alert_online_title"),
+                message=tr("alert_online_msg", ip=snapshot.printer_ip, state=tr_state(snapshot.state)),
                 severity=AlertSeverity.INFO,
                 category="recovery",
                 is_recovery=True,

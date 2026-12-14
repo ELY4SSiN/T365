@@ -1,6 +1,8 @@
 # HP DesignJet T630 — Windows Desktop Monitor
 
-A lightweight, read-only Windows 10/11 desktop monitoring dashboard for the **HP DesignJet T630 36-in** large-format plotter (`192.168.1.58`), designed for monitoring AutoCAD drawing batches from another room without physically checking the printer screen.
+A lightweight, read-only Windows 10/11 desktop & mobile monitoring dashboard for the **HP DesignJet T630 36-in** large-format plotter, designed for monitoring AutoCAD drawing batches from another room or your phone without physically checking the printer screen.
+
+**Zero-Config Fresh Install:** Ships with no hardcoded IP address or machine-specific printer name. On first launch on any Windows PC, it automatically discovers the HP DesignJet T630 on the local network (SNMP `/24` scan + hostname/WSD resolution), recovers automatically from DHCP IP changes, and auto-detects that PC's local Windows Print Spooler queue.
 
 Built with **Python + PySide6**, combining four live data sources verified directly against the actual HP DesignJet T630 hardware:
 1. **HP Embedded Web Server (HTTPS LEDM XML + CDM Telemetry JSON)** with per-host pinned TLS certificate verification.
@@ -20,7 +22,9 @@ Full technical investigation findings and verified endpoint/OID matrices are doc
 - **Job Counters:** Waiting jobs, hardware-confirmed completed jobs, failed/cancelled jobs, and hardware lifetime impressions (`prtMarkerLifeCount`).
 - **Paper Roll & Media Sources:** Clearly separates the **36-inch Paper Roll (`Roll1`)** (loaded status, media type, 915 mm width) from `Tray1` (multi-sheet A4/A3 tray) and `TopFeedTray` (manual sheet feed). Uses HP's verified `TrayState == "engaged"` rule from the T630 firmware so an empty A4 tray never triggers a false "Roll Empty" alarm.
 - **Ink Cartridges (HP 712 C/M/Y/K + HP 713 Printhead):** Live 1%-precision levels from SNMP `prtMarkerSupplies` enriched with LEDM cartridge part numbers, capacities (mL), genuine status, and expiration dates.
-- **Dark & Light Mode:** Toggle instantly from the top toolbar.
+- **Dark & Light Mode & French / English UI:** Toggle Dark/Light mode from the toolbar and switch between Français (default) and English in Settings.
+- **Auto-Discovery & Printer Selector:** Automatically finds the HP DesignJet T630 on the LAN (and follows DHCP IP changes), or lets you pick any discovered network printer and local Windows Print Spooler queue from **Settings**.
+- **Phone Dashboard & PhoneBox Support:** Built-in LAN Mobile Web Dashboard (PWA + live Server-Sent Events + QR code on port `8780`) plus optional [`phonebox`](https://github.com/ersinkoc/phonebox) push/notification integration.
 
 ### Hardware-Verified Job Monitoring (No False "Printed" Assumptions)
 - Windows removes a print job from the spooler as soon as data finishes transmitting to the plotter — **not** when the sheet finishes printing.
@@ -115,7 +119,7 @@ Unit tests (parsers, alert deduplication, spooler-to-CDM job correlation, offlin
 .\.venv\Scripts\python.exe -m pytest -v tests\test_parsers.py
 ```
 
-Live read-only verification against `192.168.1.58`:
+Live read-only verification (simulates a fresh install with empty IP & spooler auto-discovery):
 ```powershell
 .\.venv\Scripts\python.exe tests\test_live_printer.py
 ```

@@ -48,12 +48,16 @@ def get_settings_path() -> Path:
 
 @dataclass
 class AppSettings:
-    printer_ip: str = "192.168.1.58"
-    windows_printer_name: str = ""  # Empty = auto-detect HP DesignJet T630
+    printer_ip: str = ""  # Empty on fresh install -> immediate LAN auto-discovery
+    auto_detect_printer_ip: bool = True
+    preferred_printer_serial: str = ""
+    preferred_printer_hostname: str = ""
+    windows_printer_name: str = ""  # Empty = auto-detect local Windows Print Spooler queue
     snmp_community: str = "public"
     poll_interval_seconds: int = 6
     ink_low_threshold_percent: int = 15
     ink_critical_threshold_percent: int = 8
+    language: str = "fr"  # "fr" (default) or "en"
     theme: str = "dark"  # "dark" or "light"
     notifications_enabled: bool = True
     notify_job_events: bool = True
@@ -82,7 +86,9 @@ class AppSettings:
         )
         if self.theme not in ("dark", "light"):
             self.theme = "dark"
-        self.printer_ip = self.printer_ip.strip() or "192.168.1.58"
+        if self.language not in ("fr", "en"):
+            self.language = "fr"
+        self.printer_ip = self.printer_ip.strip()
         self.snmp_community = self.snmp_community.strip() or "public"
         self.mobile_server_port = max(1024, min(65535, int(self.mobile_server_port)))
         self.phonebox_url = (self.phonebox_url.strip() or "http://127.0.0.1:8765").rstrip("/")

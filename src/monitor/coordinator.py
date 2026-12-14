@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import logging
+import time
 from datetime import datetime
 from typing import Optional
 
-from src.config import AppSettings
+from src.config import AppSettings, save_settings
+from src.i18n import tr, tr_bin_name, tr_ink_name, tr_media_type
 from src.models import (
     AlertSeverity,
     DataSourceHealth,
@@ -16,6 +18,7 @@ from src.models import (
     PrinterSnapshot,
     PrinterState,
 )
+from src.monitor.discovery import find_best_t630_printer
 from src.monitor.ews_client import (
     INK_COLOR_META,
     EwsPollResult,
@@ -56,19 +59,27 @@ class MonitorCoordinator:
         self.spooler = WindowsSpoolerClient(
             printer_name=settings.windows_printer_name,
             target_ip=settings.printer_ip,
+            target_hostname=settings.preferred_printer_hostname,
         )
         self._last_known_model = "HP DesignJet T630 36-in"
-        self._last_known_serial = ""
+        self._last_known_serial = settings.preferred_printer_serial
         self._last_known_product = ""
         self._last_known_firmware = ""
-        self._last_known_hostname = ""
+        self._last_known_hostname = settings.preferred_printer_hostname
+        self._consecutive_offline = 0
+        self._last_discovery_attempt = 0.0
+        self._first_poll = True
 
     def apply_settings(self, settings: AppSettings) -> None:
         self.settings = settings
         self.ews.reconfigure(settings.printer_ip, settings.trust_printer_self_signed_cert)
         self.snmp.reconfigure(settings.printer_ip, settings.snmp_community)
         self.ipp.reconfigure(settings.printer_ip)
-        self.spooler.reconfigure(settings.windows_printer_name, settings.printer_ip)
+        self.spooler.reconfigure(
+            settings.windows_printer_name,
+            settings.printer_ip,
+            settings.preferred_printer_hostname,
+        )
 
     def close(self) -> None:
         self.ews.close()
@@ -78,6 +89,64 @@ class MonitorCoordinator:
     def poll_once(self) -> PrinterSnapshot:
         now = datetime.now().astimezone()
         sources: list[DataSourceHealth] = []
+
+        # Fresh install (empty printer_ip): go straight to auto-discovery without waiting for a timeout!
+        if not self.settings.printer_ip:
+            win_name_hint = self.spooler.resolve_printer_name() if self.settings.enable_spooler else ""
+            now_mono = time.monotonic()
+            if self.settings.auto_detect_printer_ip and (now_mono - self._last_discovery_attempt >= 15.0):
+                self._last_discovery_attempt = now_mono
+                found = find_best_t630_printer(
+                    community=self.settings.snmp_community,
+                    preferred_serial=self.settings.preferred_printer_serial or self._last_known_serial,
+                    windows_printer_name=win_name_hint or self.settings.windows_printer_name,
+                    known_hostname=self.settings.preferred_printer_hostname or self._last_known_hostname,
+                )
+                if found and found.ip:
+                    logger.info("Fresh install auto-detected HP DesignJet T630 at %s (%s)", found.ip, found.model)
+                    self.settings.printer_ip = found.ip
+                    if found.serial_number:
+                        self.settings.preferred_printer_serial = found.serial_number
+                    if found.hostname:
+                        self.settings.preferred_printer_hostname = found.hostname
+                    save_settings(self.settings)
+                    self.apply_settings(self.settings)
+
+            if not self.settings.printer_ip:
+                # Still not found on the LAN; return clean offline snapshot (still reads local spooler)
+                spool_res = self.spooler.poll() if self.settings.enable_spooler else SpoolerPollResult(ok=False)
+                if self.settings.enable_spooler:
+                    sources.append(
+                        DataSourceHealth(
+                            name="Windows Print Spooler",
+                            ok=spool_res.ok,
+                            latency_ms=spool_res.latency_ms,
+                            detail=f"{len(spool_res.jobs)} active job(s)" if spool_res.ok else spool_res.error[:90],
+                        )
+                    )
+                return PrinterSnapshot(
+                    timestamp=now,
+                    online=False,
+                    state=PrinterState.OFFLINE,
+                    state_reason=tr("scan_none"),
+                    printer_ip="",
+                    model_name=self._last_known_model,
+                    windows_printer_name=spool_res.printer_name if spool_res.ok else "",
+                    alerts=[
+                        PrinterAlert(
+                            key="device:offline",
+                            alert_id="offline",
+                            category="offline",
+                            severity=AlertSeverity.CRITICAL,
+                            title=tr("alert_offline_title"),
+                            message=tr("scan_none"),
+                            source="Auto-Discovery",
+                            notifiable=True,
+                        )
+                    ],
+                    sources=sources,
+                    last_error=tr("scan_none"),
+                )
 
         # 1. Poll EWS (LEDM XML + CDM Telemetry JSON)
         ews_res: EwsPollResult = self.ews.poll(
@@ -140,17 +209,79 @@ class MonitorCoordinator:
         # Determine true network online status (NEVER rely on ICMP ping)
         online = bool(ews_res.ok or snmp_res.ok or ipp_res.ok)
 
-        # Update cached device identity
+        # Auto-detect new printer IP if offline (e.g. DHCP reassigned 192.168.1.58 -> 192.168.1.197)
+        auto_detected_new_ip = ""
+        if not online and self.settings.auto_detect_printer_ip:
+            self._consecutive_offline += 1
+            now_mono = time.monotonic()
+            should_scan = (
+                (self._first_poll or self._consecutive_offline >= 2)
+                and (now_mono - self._last_discovery_attempt >= 60.0)
+            )
+            if should_scan:
+                self._last_discovery_attempt = now_mono
+                found = find_best_t630_printer(
+                    community=self.settings.snmp_community,
+                    preferred_serial=self.settings.preferred_printer_serial or self._last_known_serial,
+                    windows_printer_name=spool_res.printer_name or self.settings.windows_printer_name,
+                    known_hostname=self.settings.preferred_printer_hostname or self._last_known_hostname,
+                    subnet_hint_ip=self.settings.printer_ip,
+                )
+                if found and found.ip and found.ip != self.settings.printer_ip:
+                    logger.info(
+                        "Auto-detected printer IP change: %s -> %s (%s)",
+                        self.settings.printer_ip,
+                        found.ip,
+                        found.model or found.hostname,
+                    )
+                    self.settings.printer_ip = found.ip
+                    if found.serial_number:
+                        self.settings.preferred_printer_serial = found.serial_number
+                    if found.hostname:
+                        self.settings.preferred_printer_hostname = found.hostname
+                    save_settings(self.settings)
+                    self.apply_settings(self.settings)
+                    auto_detected_new_ip = found.ip
+                    self._consecutive_offline = 0
+                    self._first_poll = False
+                    # Re-poll immediately using the newly discovered IP
+                    snap = self.poll_once()
+                    snap.alerts.insert(
+                        0,
+                        PrinterAlert(
+                            key=f"device:ip_changed:{found.ip}",
+                            alert_id="ipChanged",
+                            category="info",
+                            severity=AlertSeverity.INFO,
+                            title=tr("alert_ip_changed_title"),
+                            message=tr("alert_ip_changed_msg", ip=found.ip),
+                            source="Auto-Discovery",
+                            notifiable=True,
+                        ),
+                    )
+                    return snap
+        else:
+            self._consecutive_offline = 0
+
+        self._first_poll = False
+
+        # Update cached device identity & persist serial/hostname for future DHCP tracking
         if ews_res.model_name:
             self._last_known_model = ews_res.model_name
         if ews_res.serial_number or snmp_res.serial_number:
             self._last_known_serial = ews_res.serial_number or snmp_res.serial_number
+            if not self.settings.preferred_printer_serial:
+                self.settings.preferred_printer_serial = self._last_known_serial
+                save_settings(self.settings)
         if ews_res.product_number:
             self._last_known_product = ews_res.product_number
         if ews_res.firmware_version:
             self._last_known_firmware = ews_res.firmware_version
         if snmp_res.hostname:
             self._last_known_hostname = snmp_res.hostname
+            if not self.settings.preferred_printer_hostname:
+                self.settings.preferred_printer_hostname = self._last_known_hostname
+                save_settings(self.settings)
 
         # Merge ink levels: EWS metadata + 1%-precision SNMP levels when available
         inks = self._merge_inks(ews_res, snmp_res)
@@ -221,8 +352,8 @@ class MonitorCoordinator:
                     alert_id="jobFailed",
                     category="job_failed",
                     severity=AlertSeverity.ERROR,
-                    title="Print Job Failed",
-                    message=f"Print job failed: {fj.filename} ({fj.status_detail or 'Hardware error'})",
+                    title=tr("alert_job_failed_title"),
+                    message=tr("alert_job_failed_msg", name=fj.filename, detail=fj.status_detail or "Erreur"),
                     source=fj.data_source,
                     notifiable=fj.record_id not in already_notified_failed,
                 )
@@ -339,16 +470,54 @@ class MonitorCoordinator:
                     alert_id="offline",
                     category="offline",
                     severity=AlertSeverity.CRITICAL,
-                    title="Printer Disconnected",
-                    message=f"HP DesignJet T630 ({self.settings.printer_ip}) is unreachable on the network.",
+                    title=tr("alert_offline_title"),
+                    message=tr("alert_offline_msg", ip=self.settings.printer_ip),
                     source="Network Check",
                     notifiable=True,
                 )
             )
             return alerts
 
-        # 1. EWS LEDM alerts
+        # 1. EWS LEDM alerts (localize common categories cleanly)
         for a in ews_res.alerts:
+            if a.category == "tray_empty":
+                bname = tr_bin_name(a.input_bin, a.input_bin)
+                a = PrinterAlert(
+                    key=a.key,
+                    alert_id=a.alert_id,
+                    category=a.category,
+                    severity=a.severity,
+                    title=tr("alert_tray_empty_title", bin=bname),
+                    message=tr("alert_tray_empty_msg", bin=bname),
+                    input_bin=a.input_bin,
+                    source=a.source,
+                    notifiable=a.notifiable,
+                )
+            elif a.category == "roll_empty":
+                a = PrinterAlert(
+                    key=a.key,
+                    alert_id=a.alert_id,
+                    category=a.category,
+                    severity=a.severity,
+                    title=tr("alert_roll_empty_title"),
+                    message=tr("alert_roll_empty_msg"),
+                    input_bin=a.input_bin,
+                    source=a.source,
+                    notifiable=a.notifiable,
+                )
+            elif a.category == "paper_mismatch":
+                bname = tr_bin_name(a.input_bin, a.input_bin or "source")
+                a = PrinterAlert(
+                    key=a.key,
+                    alert_id=a.alert_id,
+                    category=a.category,
+                    severity=a.severity,
+                    title=tr("alert_mismatch_title"),
+                    message=tr("alert_mismatch_msg", bin=bname),
+                    input_bin=a.input_bin,
+                    source=a.source,
+                    notifiable=a.notifiable,
+                )
             add(a)
 
         # 2. Explicit Paper Roll Empty detection from MediaHandlingDyn.xml (Roll1)
@@ -360,8 +529,8 @@ class MonitorCoordinator:
                         alert_id="rollEmpty",
                         category="roll_empty",
                         severity=AlertSeverity.CRITICAL,
-                        title="Paper Roll Empty",
-                        message="The 36-inch paper roll (Roll1) is empty or not loaded.",
+                        title=tr("alert_roll_empty_title"),
+                        message=tr("alert_roll_empty_msg"),
                         input_bin="Roll1",
                         source=src.source,
                         notifiable=True,
@@ -377,8 +546,8 @@ class MonitorCoordinator:
                         alert_id="jobProcessingError",
                         category="printer_error",
                         severity=AlertSeverity.ERROR,
-                        title="Printer Job Error",
-                        message=f"Active print job entered {dj.state} on the plotter.",
+                        title=tr("alert_job_error_title"),
+                        message=tr("alert_job_error_msg", state=dj.state),
                         source="EWS /Jobs/JobList",
                         notifiable=True,
                     )
@@ -393,8 +562,8 @@ class MonitorCoordinator:
                         alert_id="doorOpen",
                         category="printer_error",
                         severity=AlertSeverity.ERROR,
-                        title="Printer Cover Open",
-                        message=f"The {cover} is open on the plotter.",
+                        title=tr("alert_cover_open_title"),
+                        message=tr("alert_cover_open_msg", cover=cover),
                         source="SNMP Printer MIB",
                         notifiable=True,
                     )
@@ -406,8 +575,8 @@ class MonitorCoordinator:
                         alert_id="jammed",
                         category="printer_error",
                         severity=AlertSeverity.CRITICAL,
-                        title="Paper Jam Detected",
-                        message="SNMP reports a paper jam inside the plotter.",
+                        title=tr("alert_jam_title"),
+                        message=tr("alert_jam_msg"),
                         source="SNMP Printer MIB",
                         notifiable=True,
                     )
@@ -419,8 +588,8 @@ class MonitorCoordinator:
                         alert_id="serviceRequested",
                         category="printer_error",
                         severity=AlertSeverity.CRITICAL,
-                        title="Printer Service Error",
-                        message="The plotter is reporting a hardware error requiring attention.",
+                        title=tr("alert_service_title"),
+                        message=tr("alert_service_msg"),
                         source="SNMP Printer MIB",
                         notifiable=True,
                     )
@@ -438,8 +607,8 @@ class MonitorCoordinator:
                                 alert_id=reason,
                                 category="paper_mismatch",
                                 severity=AlertSeverity.ERROR,
-                                title="Paper Mismatch / Media Needed",
-                                message=f"Plotter requires matching media ({reason}).",
+                                title=tr("alert_mismatch_title"),
+                                message=tr("alert_mismatch_msg", bin=reason),
                                 source="IPP 2.0",
                                 notifiable=True,
                             )
@@ -449,15 +618,21 @@ class MonitorCoordinator:
         for cart in inks:
             if cart.is_critical:
                 lvl_txt = f"{cart.level_percent}%" if cart.level_percent is not None else cart.state
+                cname = tr_ink_name(cart.color_code, cart.name)
                 add(
                     PrinterAlert(
                         key=f"ink_critical:{cart.color_code}",
                         alert_id="inkCritical",
                         category="ink_critical",
                         severity=AlertSeverity.CRITICAL,
-                        title=f"{cart.name} Ink Critically Low",
-                        message=f"{cart.name} cartridge ({cart.part_number or cart.selectibility}) is at {lvl_txt}. Replace soon.",
-                        marker_color=cart.name,
+                        title=tr("alert_ink_crit_title", color=cname),
+                        message=tr(
+                            "alert_ink_crit_msg",
+                            color=cname,
+                            pn=cart.part_number or cart.selectibility or cart.color_code,
+                            lvl=lvl_txt,
+                        ),
+                        marker_color=cname,
                         source=cart.level_source or "Printer",
                         notifiable=True,
                     )
@@ -474,7 +649,7 @@ class MonitorCoordinator:
         snmp_res: SnmpPollResult,
     ) -> tuple[PrinterState, str]:
         if not online:
-            return PrinterState.OFFLINE, "Unreachable on local network"
+            return PrinterState.OFFLINE, tr("reason_offline")
 
         critical_alerts = [
             a for a in alerts if a.severity in (AlertSeverity.CRITICAL, AlertSeverity.ERROR) and a.notifiable
@@ -484,8 +659,8 @@ class MonitorCoordinator:
 
         if printer_is_printing:
             if snmp_res.ok and snmp_res.hp_status_text:
-                return PrinterState.PRINTING, f"Hardware: {snmp_res.hp_status_text}"
-            return PrinterState.PRINTING, "Active print job in progress"
+                return PrinterState.PRINTING, tr("reason_hw", text=snmp_res.hp_status_text)
+            return PrinterState.PRINTING, tr("reason_printing")
 
         warning_alerts = [
             a for a in alerts if a.severity == AlertSeverity.WARNING and a.notifiable
@@ -493,10 +668,8 @@ class MonitorCoordinator:
         if warning_alerts:
             return PrinterState.WARNING, warning_alerts[0].title
 
-        # Note: if only Tray1 (unused A4 sheet tray) is empty while Roll1 is loaded,
-        # keep primary status Ready and show Tray1 empty as a subtle info notice.
         if ews_res.ok and any(cat.lower() == "ready" for cat in ews_res.status_categories):
-            return PrinterState.READY, "Plotter ready"
+            return PrinterState.READY, tr("reason_ready")
         if snmp_res.ok and snmp_res.hr_printer_status == "idle":
-            return PrinterState.READY, "Plotter idle and ready"
-        return PrinterState.READY, "Connected and ready"
+            return PrinterState.READY, tr("reason_idle")
+        return PrinterState.READY, tr("reason_connected")

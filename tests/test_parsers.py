@@ -295,7 +295,7 @@ def test_job_tracker_does_not_assume_printed_and_correlates_cdm(tmp_path: Path):
         total_impressions=10072,
     )
     assert active.hardware_sheets_done == 2
-    assert any(e.event_type == "updated" and "Sheet 2 of 8" in e.message for e in jevs)
+    assert any(e.event_type == "updated" and ("2 sur 8" in e.message or "Sheet 2 of 8" in e.message) for e in jevs)
 
     # Step 2: Windows removes job 42 from spooler -> MUST become VERIFYING, NOT PRINTED!
     active, active_jobs, hist, w, comp, fail, newly_failed, jevs = tracker.update(
@@ -449,6 +449,7 @@ def test_alert_manager_deduplication_and_recovery():
 def test_offline_printer_handled_gracefully(tmp_path: Path):
     settings = AppSettings(
         printer_ip="192.0.2.254",  # RFC 5737 non-routable TEST-NET-1
+        auto_detect_printer_ip=False,
         enable_snmp=True,
         enable_ipp=True,
         enable_spooler=False,
@@ -462,6 +463,29 @@ def test_offline_printer_handled_gracefully(tmp_path: Path):
     coord.close()
     assert snap.online is False
     assert snap.state == PrinterState.OFFLINE
+    assert any(a.category == "offline" for a in snap.alerts)
+
+
+def test_fresh_install_defaults_and_empty_ip_resilience(tmp_path: Path):
+    fresh = AppSettings()
+    fresh.clamp()
+    assert fresh.printer_ip == ""
+    assert fresh.windows_printer_name == ""
+    assert fresh.preferred_printer_serial == ""
+    assert fresh.preferred_printer_hostname == ""
+    assert fresh.auto_detect_printer_ip is True
+    assert fresh.language == "fr"
+
+    # When auto-detect is disabled and IP is empty, poll_once must stay safe & offline
+    fresh.auto_detect_printer_ip = False
+    fresh.enable_spooler = False
+    tracker = JobTracker(db_path=tmp_path / "fresh_offline.db")
+    coord = MonitorCoordinator(settings=fresh, job_tracker=tracker)
+    snap = coord.poll_once()
+    coord.close()
+    assert snap.online is False
+    assert snap.state == PrinterState.OFFLINE
+    assert snap.printer_ip == ""
     assert any(a.category == "offline" for a in snap.alerts)
 
 
@@ -489,17 +513,19 @@ def test_mobile_web_server_and_phonebox_payloads():
             jobs_completed=20,
         )
         srv.publish_snapshot(snap)
-        r_html = requests.get(f"http://127.0.0.1:{free_port}/", timeout=3)
+        sess = requests.Session()
+        sess.trust_env = False
+        r_html = sess.get(f"http://127.0.0.1:{free_port}/", timeout=3)
         assert r_html.status_code == 200
         assert "HP DesignJet T630" in r_html.text
 
-        r_json = requests.get(f"http://127.0.0.1:{free_port}/api/snapshot", timeout=3)
+        r_json = sess.get(f"http://127.0.0.1:{free_port}/api/snapshot", timeout=3)
         assert r_json.status_code == 200
         data = r_json.json()
         assert data["online"] is True
         assert data["jobs_completed"] == 20
 
-        r_manifest = requests.get(f"http://127.0.0.1:{free_port}/manifest.json", timeout=3)
+        r_manifest = sess.get(f"http://127.0.0.1:{free_port}/manifest.json", timeout=3)
         assert r_manifest.status_code == 200
     finally:
         srv.stop()
